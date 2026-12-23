@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Julegaven til Carolina</title>
+<style>
+:root{color-scheme:light;--ink:#1d1d1f;--soft:#6e6e73;--line:#d2d2d7;--fog:#f5f5f7;--blue:#0071e3;--link:#0066cc;--gut:max(20px,calc((100vw - 1120px)/2))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;letter-spacing:-.022em;line-height:1.07;text-wrap:balance}
+h1{font-size:clamp(44px,8vw,80px);font-weight:600}
+h2{font-size:clamp(32px,5vw,48px);font-weight:600}
+h3{font-size:28px;font-weight:600}
+img{display:block;max-width:100%}
+button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid #0071e399;outline-offset:3px}
+.link{color:var(--link);text-align:left}
+.link:hover{text-decoration:underline}
+.btn{background:var(--blue);color:#fff;border-radius:980px;padding:11px 24px;min-height:44px}
+.btn:hover{background:#0077ed}
+.btn[aria-pressed=true]{background:var(--ink)}
+
+nav{position:sticky;top:0;z-index:5;background:#ffffffd1;backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid #0000001a}
+nav div.in{display:flex;align-items:center;gap:12px;height:56px;padding:0 var(--gut)}
+nav b{font-weight:600;margin-right:auto;white-space:nowrap}
+.seg{display:inline-flex;background:#e8e8ed;border-radius:980px;padding:3px}
+.seg button{border-radius:980px;padding:0 18px;min-height:38px;font-size:15px;white-space:nowrap}
+.seg button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #0003;font-weight:600}
+.i{flex:none;width:44px;height:44px;display:grid;place-items:center;color:var(--link)}
+.i svg{width:24px;height:24px}
+
+header{text-align:center;padding:clamp(40px,7vw,80px) 20px 0;overflow:hidden}
+header p{font-size:clamp(19px,2.6vw,25px);line-height:1.3;max-width:30em;margin:16px auto 0;text-wrap:balance}
+header .from{color:var(--soft);font-size:17px}
+.four{display:flex;justify-content:center;margin:0 auto;max-width:1000px}
+.four img{flex:none;width:clamp(150px,36vw,370px);height:auto;margin:0 clamp(-85px,-8vw,-32px)}
+
+.shop{background:var(--fog);padding:clamp(48px,7vw,88px) 0}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px;padding:0 var(--gut)}
+.top p{color:var(--soft);margin-top:10px;max-width:36em}
+.row{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--gut);padding:28px var(--gut) 32px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.card{flex:1 0 min(380px,84vw);scroll-snap-align:start;background:#fff;border-radius:28px;padding:28px;display:flex;flex-direction:column;box-shadow:2px 4px 12px #00000014}
+.card>p{color:var(--soft);margin-top:6px;min-height:3em}
+.pic{height:330px;margin:12px 0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pic img{flex:none;height:420px;max-width:none;width:auto;object-fit:contain;transition:opacity .25s}
+.cname{text-align:center;font-size:14px;font-weight:600}
+.cname::first-letter{text-transform:uppercase}
+.sw{display:flex;justify-content:center;gap:2px;margin:4px 0 16px}
+.sw button{width:44px;height:44px;display:grid;place-items:center}
+.sw span{width:32px;height:32px;border-radius:50%;padding:3px;border:2px solid transparent}
+.sw img{border-radius:50%;width:100%;height:100%}
+.sw [aria-pressed=true] span{border-color:var(--blue)}
+dl{margin:0;border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:auto 1fr;gap:5px 16px;font-size:15px}
+dt{color:var(--soft)}dd{margin:0;text-align:right}
+.price{border-top:1px solid var(--line);padding-top:16px;margin-top:auto}
+.price strong{display:block;font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.bar{display:flex;gap:3px;height:8px;margin:12px 0 10px}
+.bar i{border-radius:4px;background:var(--ink)}
+.bar i+i{background:var(--blue);min-width:6px}
+.price small{display:block;font-size:14px;line-height:1.45;color:var(--soft)}
+.price .vat{min-height:44px;font-size:14px}
+.card .btn{margin-top:10px;width:100%}
+.arrows{display:flex;justify-content:flex-end;gap:12px;padding:0 var(--gut)}
+.arrows button{width:44px;height:44px;border-radius:50%;background:#d2d2d7a3;display:grid;place-items:center}
+.arrows button:disabled{opacity:.35;cursor:default}
+.arrows svg{width:18px;height:18px}
+
+.pick{padding:clamp(56px,8vw,104px) var(--gut);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.pick .big{height:clamp(300px,42vw,480px);margin:0 auto;object-fit:contain}
+.pick .what{font-size:21px;line-height:1.35;margin-top:18px}
+.pick .pay{font-size:28px;font-weight:600;letter-spacing:-.02em;margin-top:4px;line-height:1.2}
+.pick .ben{margin-top:18px;color:var(--soft);max-width:28em}
+.pick .btn{margin-top:22px}
+.pick .ok{display:block;min-height:1.5em;margin-top:10px;font-size:15px;color:var(--soft)}
+@media(max-width:720px){.pick{grid-template-columns:minmax(0,1fr);text-align:center}.pick .ben{margin-inline:auto}.top{align-items:start}nav .seg button{padding:0 14px}}
+
+footer{background:var(--fog);color:var(--soft);font-size:13px;padding:24px var(--gut) 40px}
+footer p+p{margin-top:8px}
+
+dialog{border:0;border-radius:28px;padding:0;width:min(880px,calc(100vw - 24px));max-height:min(88dvh,900px);color:var(--ink);box-shadow:0 20px 60px #0005}
+dialog::backdrop{background:#00000073;backdrop-filter:blur(8px)}
+.box{padding:clamp(22px,4vw,44px)}
+.close{position:sticky;top:14px;float:right;margin:14px 14px 0 0;width:44px;height:44px;border-radius:50%;background:#e8e8ed;display:grid;place-items:center;z-index:1}
+.close svg{width:16px;height:16px}
+.box h2{font-size:clamp(28px,4vw,40px);padding-right:52px}
+.box>p{color:var(--soft);margin-top:10px}
+.sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0 4px}
+.sum div{background:var(--fog);border-radius:18px;padding:16px 18px}
+.sum span{display:block;font-size:14px;color:var(--soft)}
+.sum b{display:block;font-size:24px;font-weight:600;letter-spacing:-.02em}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 40px;margin-top:24px}
+.two h4{margin:18px 0 0;font-size:17px;font-weight:600}
+.two ul{list-style:none;margin:6px 0 0;padding:0;font-size:15px}
+.two li{padding:10px 0 10px 30px;border-bottom:1px solid #e8e8ed;position:relative}
+.two li::before{content:"";position:absolute;left:0;top:12px;width:18px;height:18px;border-radius:50%;background:#1d8a3e center/10px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 5.5 4 8l4.500-6'/%3E%3C/svg%3E")}
+.two .con li::before{background:#86868b center/10px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' stroke='white' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M2 5h6'/%3E%3C/svg%3E")}
+.src{font-size:13px!important;margin-top:22px!important}
+.src a{color:var(--link)}
+@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}.two section+section{margin-top:22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pic img{transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <b>Julegaven din</b>
+  <div class="seg" id="place" role="group" aria-label="Hvor kjøpes telefonen?">
+    <button data-v="syd">Sydney</button><button data-v="nor">Norge</button>
+  </div>
+  <button class="i" data-info aria-label="Fordeler og ulemper med Sydney og Norge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 11v6"/><circle cx="12" cy="7.500" r=".6" fill="currentColor"/></svg></button>
+</div></nav>
+
+<header>
+  <h1>God jul, Carolina.</h1>
+  <p>Du får 13&nbsp;500&nbsp;kr til en ny iPhone. Velg den du vil ha.</p>
+  <p class="from">Fra Benjamin, Norely, Mamma og Bestemor</p>
+  <div class="four" id="four" role="img" aria-label="iPhone 18 Pro i alle fire farger"></div>
+</header>
+
+<main>
+<section class="shop" id="velg">
+  <div class="top">
+    <div><h2>Finn din iPhone.</h2><p>Alle har 256 GB. Koster telefonen mer enn 13&nbsp;500&nbsp;kr, betaler du resten selv.</p></div>
+    <div class="seg" id="kind" role="group" aria-label="Modeller"><button data-v="pro">Pro</button><button data-v="std">Uten Pro</button></div>
+  </div>
+  <div class="row" id="row" tabindex="0" aria-label="iPhone-modeller"></div>
+  <div class="arrows" id="arrows">
+    <button data-d="-1" aria-label="Forrige modell"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="m11.500 3-6 6 6 6"/></svg></button>
+    <button data-d="1" aria-label="Neste modell"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="m6.500 3 6 6-6 6"/></svg></button>
+  </div>
+</section>
+
+<section class="pick" id="valg" aria-live="polite">
+  <img class="big" id="pimg" referrerpolicy="no-referrer" alt="">
+  <div>
+    <h2 id="ptitle"></h2>
+    <p class="what" id="pwhat"></p>
+    <p class="pay" id="ppay"></p>
+    <p class="ben" id="pben"></p>
+    <button class="btn" id="copy">Kopier valget til Benjamin</button>
+    <span class="ok" id="ok" role="status"></span>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Priser fra Apples nettbutikker i Norge og Australia 23. desember 2026. Sydney-prisene er regnet om med Norges Banks kurs samme dag: 1 australsk dollar = 6,4641 kr. Beløpet kan endre seg litt med kursen.</p>
+  <p>Batteritid er opptil så mange timer med videoavspilling, ifølge Apple. Bildene kommer fra Apple. Dette er en privat gaveside, ikke en side fra Apple.</p>
+</footer>
+
+<dialog id="info" aria-labelledby="ihead">
+  <button class="close" id="close" aria-label="Lukk"><svg viewBox="0 0 16 16" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="m3 3 10 10M13 3 3 13"/></svg></button>
+  <div class="box">
+    <h2 id="ihead">Sydney eller Norge?</h2>
+    <p id="iex"></p>
+    <div class="sum">
+      <div><span>Sydney</span><b id="isyd"></b><span id="ivat"></span></div>
+      <div><span>Norge</span><b id="inor"></b><span>Mva er med i prisen</span></div>
+    </div>
+    <div class="two">
+      <section><h3>Kjøpe i Sydney</h3>
+        <h4>Fordeler</h4><ul>
+          <li>Du får telefonen lenge før juni, og kan bruke den resten av tiden i Australia.</li>
+          <li>Prisen i butikken er lavere enn i Norge.</li>
+          <li>Apples garanti på ett år gjelder her. Feil før juni kan fikses i Sydney.</li>
+          <li>Du får samme modell og samme SIM-løsning som i Norge.</li>
+        </ul>
+        <h4>Ulemper</h4><ul class="con">
+          <li>Regn ikke med garanti etter juni. Apple kan begrense garantien til landet der telefonen ble solgt.</li>
+          <li>Du får ikke norsk reklamasjonsrett. Australsk lov beskytter deg også, men da må du klage til butikken i Australia.</li>
+          <li>Telefonen koster mer enn 6&nbsp;000&nbsp;kr. Da skal du si fra i tollen når du flytter hjem, og du kan måtte betale 25 % mva. Har du bodd i utlandet i minst ett år sammenhengende, kan du slippe.</li>
+          <li>Prisen i kroner følger dollarkursen.</li>
+        </ul></section>
+      <section><h3>Kjøpe i Norge</h3>
+        <h4>Fordeler</h4><ul>
+          <li>Du får inntil fem års reklamasjonsrett etter norsk lov.</li>
+          <li>Garanti og reparasjon er enkelt når du bor i Norge.</li>
+          <li>Du slipper toll og ekstra mva på vei hjem.</li>
+          <li>Kjøper vi først i juni, kan du ombestemme deg helt til da.</li>
+        </ul>
+        <h4>Ulemper</h4><ul class="con">
+          <li>Du må vente til vi er hjemme i juni.</li>
+          <li>Prisen i butikken er høyere enn i Sydney.</li>
+          <li>Prisen kan endre seg før juni.</li>
+          <li>I juni er det kort tid til neste modell. Apple pleier å lansere nye Pro-modeller i september.</li>
+        </ul></section>
+    </div>
+    <p class="src">Kilder: <a href="https://www.apple.com/legal/warranty/">Apples garanti</a>, <a href="https://www.toll.no/no/handle-i-utlandet/verdigrensa">Tolletaten om verdigrensen</a>, <a href="https://www.toll.no/no/flytte-til-eller-fra-norge/flyttegods">Tolletaten om flyttegods</a>, <a href="https://lovdata.no/dokument/NL/lov/2002-06-21-34">forbrukerkjøpsloven</a>, <a href="https://www.accc.gov.au/consumers/buying-products-and-services/consumer-rights-and-guarantees">ACCC</a>.</p>
+  </div>
+</dialog>
+
+<script>
+{
+const GIFT=13500, RATE=6.4641; // NOK per AUD, Norges Bank 2026-12-23
+const PHONES=[
+ {
+  "id": "p18pro",
+  "kind": "pro",
+  "name": "iPhone 18 Pro",
+  "line": "Proffkamera i en størrelse som er lett å holde.",
+  "nok": 15990,
+  "aud": 2099,
+  "spec": [
+   [
+    "Skjerm",
+    "6,3 tommer"
+   ],
+   [
+    "Bakkamera",
+    "Tre kameraer, 8x optisk zoom inn"
+   ],
+   [
+    "Batteri",
+    "34 timer video"
+   ],
+   [
+    "Vekt",
+    "211 gram"
+   ]
+  ],
+  "colors": [
+   {
+    "id": "burgundy",
+    "name": "burgunder",
+    "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-18-pro-finish-select-burgundy-202609?wid=940&hei=1112&fmt=png-alpha&.v=ODB3TEdtbk8ybkd3clM3dWVML3VCVmtqbnQyNWMvcld5Yy9DTnQyVUlQYWlwUGhxdXZuRTRGejlubW1oYWpjbUJ2MUJtQ2VhYWlBc1UxbHhMSzFTQjhlcC9qYU9xUXZmS1NmbGxtTVBCNVAvWncyUEszSEVwdS9nWVBDSFpPZmY",
+    "sw": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-18-pro-finish-burgundy-202609?wid=204&hei=204&fmt=jpeg&qlt=90&.v=ODB3TEdtbk8ybkd3clM3dWVML3VCWTZyb1BEN2EzUUhnUXpZR1VvaUM2KzAxWnZ0WlVsMlFIdFpwcU9iZEJOWGxIdGZMeXlzRHpBNW9PZUxLVVpMTjlwSnBqTDVYSXVTWU9FenJlSGM5TVV6ZGNvY1U4Tm1vSnV2eFFpNGJhM0M"
+   },
+   {
+    "id": "glacier",
+    "name": "isbre",
+    "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-18-pro-finish-select-glacier-202609?wid=940&hei=1112&fmt=png-alpha&.v=ODB3TEdtbk8ybkd3clM3dWVML3VCZFJQQXM4NUJneHhVVGhBeWh4RFRuMmd4MlArR3d3Tzc0cVhQN3J0NEdPb1gyaWxBVG1PRTU2YzhCN2c2emhzWHZ5ZTZTY3RKM0U0VzN2UzRGTGtzQ3BSTWlHRk01TzQ3QWhsMHdBb0NQZkk",
+    "sw": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-18-pro-finish-glacier-202609?wid=204&hei=204&fmt=jpeg&qlt=90&.v=ODB3TEdtbk8ybkd3clM3dWVML3VCVFpDdjI3ZUEvbzhld1VHbFFLeXU1aGJFRWJOTDZtcTVkYjg4WmxWRXJUTndtWVNGcjIrOU4wQzh2eEFhR1loWVNFaG0rSGxhQUdKVWhrYUxoYldrTlVOZUREZHo5NWRkNjJHQmxJVjVWcTk"
+   },
+   {
+    "id": "silver",
+    "name": "sølv",
+    "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-18-pro-finish-select-silver-202609?wid=940&hei=1112&fmt=png-alpha&.v=ODB3TEdtbk8ybkd3clM3dWVML3VCVGJOdEdsYjE3KzExOGFjT0NXdW5CRXlFVTNWQ2NHZnVQZ1ZHVERRSkREclQ5NVJ4OStiQklybHZqYkJwOUI0UWdxbzNTY3U5ODZDSkhYT1hNS1JHaWNmOVR5UGFsc2xtOXNhVml5ZmhaTkg",
+    "sw": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-18-pro-finish-silver-202609?wid=204&hei=204&fmt=jpeg&qlt=90&.v=ODB3TEdtbk8ybkd3clM3dWVML3VCUWZJcUltV3h5NmZxclM5eUVVMVFBQnhweG1tRFR3b1hGVkpTR1M2VGdUZ1BXczhpOGc4aE52a3A4NHJCbVZoRDZXZ1FBWElGVXloQlE3cWlyZTZMWko3bFdoTHpjZjNlVkJKREY0Q2JoYlQ"
+   },
+   {
+    "id": "black",
+    "name": "svart",
+    "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-18-pro-finish-select-black-202609?wid=940&hei=1112&fmt=png-alpha&.v=ODB3TEdtbk8ybkd3clM3dWVML3VCWEQvUEQ2K0RlZDNJelh6T1hiakdBdytYcDJJakhmeWdzWGE3eWZweldlbU01ZlZDa0xRSGNsZGN2cGtrRCtsV0tMSEdWSm02WG9JS0VxaEpJQnZwSFF4aU04bVBaVGpXenUzcE1tZ0JTTWk",
+    "sw": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-18-pro-finish-black-202609?wid=204&hei=204&fmt=jpeg&qlt=90&.v=ODB3TEdtbk8ybkd3clM3dWVML3VCV1ZaS1ZvS0ZkR2xDRmp5YmZDQUZyOUovbVhiS294TXpHSGpLc2NwMkpLUUNBd3lOUFpnTTVCeDVDYzlNNEhMcFk5U1JYeElkSE9EdTNocFJsOFluWE95YVJkN0NIaTlBVkU3Z1FZNkZtM3M"
+   }
+  ]
+ },
+ {
+  "id": "p18max",
+  "kind": "pro",
+  "name": "iPhone 18 Pro Max",
+  "line": "Samme kamera, større skjerm og mest batteri.",
+  "nok": 17990,
+  "aud": 2299,
+  "spec": [
+   [
+    "Skjerm",
+    "6,9 tommer"
+   ],
+   [
+    "Bakkamera",
+    "Tre kameraer, 8x optisk zoom inn"
+   ],
+   [
+    "Batteri",
+    "43 timer video"
+   ],
+   [
+    "Vekt",
+    "249 gram"
+   ]
+  ],
+  "colors": [
+   {
+    "id": "burgundy",
+    "name": "burgunder",
+    "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-18-pro-max-finish-select-burgundy-202609?wid=940&hei=1112&fmt=png-alpha&.v=UmkydCsrWUVqOXF2VEM2dzB6cklhWUQ2cmRnWCtSNmVDd2t4cWxWSnIvNUx6WCtoaUlSYjRxQWg5OHYwMGU3Y0V3S0grNWRDVTNuaVhuc2dPbTQ4Q0V1RGVGY05iMGVCVXhlTE1BQUZjMDAxTm1nZUsxSHRZRDZzS3RtMVpRd0Q",
+    "sw": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-18-pro-finish-burgundy-202609?wid=204&hei=204&fmt=jpeg&qlt=90&.v=ODB3TEdtbk8ybkd3clM3dWVML3VCWTZyb1BEN2EzUUhnUXpZR1VvaUM2KzAxWnZ0WlVsMlFIdFpwcU9iZEJOWGxIdGZMeXlzRHpBNW9PZUxLVVpMTjlwSnBqTDVYSXVTWU9FenJlSGM5TVV6ZGNvY1U4Tm1vSnV2eFFpNGJhM0M"
+   },
+   {
+    "id": "glacier",
+    "name": "isbre",
+    "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-18-pro-max-finish-select-glacier-202609?wid=940&hei=1112&fmt=png-alpha&.v=UmkydCsrWUVqOXF2VEM2dzB6cklhWUQ2cmRnWCtSNmVDd2t4cWxWSnIvNlIrVGhreVd3bkM2T2VVUFVFWDlxYWV5ZElERWRzQWhyQ0Rwckl6Y1pkWnBzc0VHaDlyWnc3WFg1a2VpT21xTVVSTFY0UkdPZmR4RjZFWCtGdUNoa2E",
+    "sw": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-18-pro-finish-glacier-202609?wid=204&hei=204&fmt=jpeg&qlt=90&.v=ODB3TEdtbk8ybkd3clM3dWVML3VCVFpDdjI3ZUEvbzhld1VHbFFLeXU1aGJFRWJOTDZtcTVkYjg4WmxWRXJUTndtWVNGcjIrOU4wQzh2eEFhR1loWVNFaG0rSGxhQUdKVWhrYUxoYldrTlVOZUREZHo5NWRkNjJHQmxJVjVWcTk"
+   },
+   {
+    "id": "silver",
+    "name": "sølv",
+    "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-18-pro-max-finish-select-silver-202609?wid=940&hei=1112&fmt=png-alpha&.v=UmkydCsrWUVqOXF2VEM2dzB6cklhWUQ2cmRnWCtSNmVDd2t4cWxWSnIvNWtvNWRUSnBraGdtbVpoaEhCcStEZ1JIMnJUYkhxeFlQUFF6U1JnK1dZZmROL1VCcUxMZGhIeWpHS1Y3Y0ZmQnB1TDcrSFk1dTh4UW5LRWFTUk84MUg",
+    "sw": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-18-pro-finish-silver-202609?wid=204&hei=204&fmt=jpeg&qlt=90&.v=ODB3TEdtbk8ybkd3clM3dWVML3VCUWZJcUltV3h5NmZxclM5eUVVMVFBQnhweG1tRFR3b1hGVkpTR1M2VGdUZ1BXczhpOGc4aE52a3A4NHJCbVZoRDZXZ1FBWElGVXloQlE3cWlyZTZMWko3bFdoTHpjZjNlVkJKREY0Q2JoYlQ"
+   },
+   {
+    "id": "black",
+    "name": "svart",
+    "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-18-pro-max-finish-select-black-202609?wid=940&hei=1112&fmt=png-alpha&.v=UmkydCsrWUVqOXF2VEM2dzB6cklhWUQ2cmRnWCtSNmVDd2t4cWxWSnIvNmxIMGwrWFVjeE1VUlRMRWVWaXVleHNjcXQ1U2FBY2RzWU80SEN4Z1NYZXA4TndFSGFWdWZMa21CRXlrUm45elpxZTk0czYvTGlFaFJ6MUo4NytKelc",
+    "sw": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-18-pro-finish-black-202609?wid=204&hei=204&fmt=jpeg&qlt=90&.v=ODB3TEdtbk8ybkd3clM3dWVML3VCV1ZaS1ZvS0ZkR2xDRmp5YmZDQUZyOUovbVhiS294TXpHSGpLc2NwMkpLUUNBd3lOUFpnTTVCeDVDYzlNNEhMcFk5U1JYeElkSE9EdTNocFJsOFluWE95YVJkN0NIaTlBVkU3Z1FZNkZtM3M"
+   }
+  ]
+ },
+ {
+  "id": "p17",
+  "kind": "std",
+  "name": "iPhone 17",
+  "line": "Samme skjermstørrelse som 18 Pro, og flest farger.",
+  "nok": 12490,
+  "aud": 1549,
+  "spec": [
+   [
+    "Skjerm",
+    "6,3 tommer"
+   ],
+   [
+    "Bakkamera",
+    "To kameraer, 2x optisk zoom inn"
+   ],
+   [
+    "Batteri",
+    "30 timer video"
+   ],
+   [
+    "Vekt",
+    "177 gram"
+   ]
+  ],
+  "colors": [
+   {
+    "id": "black",
+    "name": "svart",
+    "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-finish-select-black-202509_GEO_EMEA?wid=940&hei=1112&fmt=png-alpha&.v=WGdCRlQ0YVlqbTdXTEkxRnVQb0oxb2VRRjNicDE2eUYxNWtxdDZEUE9tUXk4a1JMMHVIajFZM0xweUp1eVU3VFJIMnJUYkhxeFlQUFF6U1JnK1dZZmROL1VCcUxMZGhIeWpHS1Y3Y0ZmQm9HQ2xCSVNBa0hvSld0dy9pTmRHSG4",
+    "sw": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/finish-black-202409?wid=200&hei=200&fmt=jpeg&qlt=90&.v=RlpRL3lIcFB1TmI2NEJlaW1pM1BsQWY3Z2lZOGY1OFRWUWZSdmJmVkRqV0RPS3JEVHZvYnQrZDFkdk56RHlVejNxbTdaQ1pEcEVyUXl2Rjk4ZkNDQkQvYVIzWHBIL1JhMitsd2FWTkdFZVU"
+   },
+   {
+    "id": "lavender",
+    "name": "lavendel",
+    "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-finish-select-lavender-202509_GEO_EMEA?wid=940&hei=1112&fmt=png-alpha&.v=WGdCRlQ0YVlqbTdXTEkxRnVQb0oxcUlHcmZkMUl0cGRrS2JXMzRCZWNFbGUxZTZNR2J3MXhyUEZGV3E0a2FOMW82dGJIRVZNUndyOWVxbHpaUDhyOEtkYzJyNDZucEFPaGl5YjJKbWpsa1ByaGhPYm9zQ2xXbTd5VHZVWklNaVJmbW94YnYxc1YvNXZ4emJGL0IxNFp3",
+    "sw": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-finish-lavender-202509?wid=204&hei=204&fmt=jpeg&qlt=90&.v=WGdCRlQ0YVlqbTdXTEkxRnVQb0oxdmprcGpjY2l5RUIzeVFrbmJvUWtqc2RGZkRIOXlYamJZeXJpMktxS05vTmJGcXNRQnFCV0w3WVRjTExvdm1ic1UxMXlrbnZjcG5pSE5vKzQ1Qmlmc201dDgvV3BhU1hoSzFPUEZjam5HQ2g"
+   },
+   {
+    "id": "mistblue",
+    "name": "duggblå",
+    "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-finish-select-mistblue-202509_GEO_EMEA?wid=940&hei=1112&fmt=png-alpha&.v=WGdCRlQ0YVlqbTdXTEkxRnVQb0oxaFUrdlByZTJvbHVPZlZpd2VmTDUrWmUxZTZNR2J3MXhyUEZGV3E0a2FOMW82dGJIRVZNUndyOWVxbHpaUDhyOEtkYzJyNDZucEFPaGl5YjJKbWpsa08xVThmOTkxMWhWOVBQckkvdTU4MWlmbW94YnYxc1YvNXZ4emJGL0IxNFp3",
+    "sw": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-finish-mistblue-202509?wid=204&hei=204&fmt=jpeg&qlt=90&.v=WGdCRlQ0YVlqbTdXTEkxRnVQb0oxdWl5TlJNblQ1TXNxaXhCeUQxS25wUWRGZkRIOXlYamJZeXJpMktxS05vTmJGcXNRQnFCV0w3WVRjTExvdm1ic1hYeHFhQi83RENsMWl1S0xaWXpQbkQrNmVjbmk5c1V4VVk2VEt3TGcxekg"
+   },
+   {
+    "id": "sage",
+    "name": "salvie",
+    "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-finish-select-sage-202509_GEO_EMEA?wid=940&hei=1112&fmt=png-alpha&.v=WGdCRlQ0YVlqbTdXTEkxRnVQb0oxcldEenhQbG0wTEZiekdTaVhUYlUxMm90UXgrbW1MeGRWY29mYy9tbTZ6cnNjcXQ1U2FBY2RzWU80SEN4Z1NYZXA4TndFSGFWdWZMa21CRXlrUm45elo4M2hTWDRvMU1pdlFqeUlYcXMyblo",
+    "sw": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-finish-sage-202509?wid=204&hei=204&fmt=jpeg&qlt=90&.v=WGdCRlQ0YVlqbTdXTEkxRnVQb0oxdUNNQ0FSYTZPU3dUUlNOUGtqOGRBMG1FRWhOUGUvNGZuTmxlNGRBWlpkb014MXJScFRZN3Y5OWZsRXVrN1k4cFl2UlpqT3NIQkxHZGtBc1I0MEN5VlE"
+   },
+   {
+    "id": "white",
+    "name": "hvit",
+    "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-finish-select-white-202509_GEO_EMEA?wid=940&hei=1112&fmt=png-alpha&.v=WGdCRlQ0YVlqbTdXTEkxRnVQb0oxcXFXRXVNZU9PTnQ3OTN2dlJVVVVMMHk4a1JMMHVIajFZM0xweUp1eVU3VFJIMnJUYkhxeFlQUFF6U1JnK1dZZmROL1VCcUxMZGhIeWpHS1Y3Y0ZmQnBVMUNrVVRWbmRmYm1MQVF2SjUyRDU",
+    "sw": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/finish-white-202409?wid=200&hei=200&fmt=jpeg&qlt=90&.v=N1ZuMjN0M0dGZXhnVFNBLzNYR0lpZ2Y3Z2lZOGY1OFRWUWZSdmJmVkRqV0RPS3JEVHZvYnQrZDFkdk56RHlVejNxbTdaQ1pEcEVyUXl2Rjk4ZkNDQkM5RFpwQkY4ejlFVzFKNllWL01aMk0"
+   }
+  ]
+ },
+ {
+  "id": "pair",
+  "kind": "std",
+  "name": "iPhone Air",
+  "line": "Den tynneste, bare 5,64 mm. Bruker kun eSIM.",
+  "nok": 14990,
+  "aud": 1899,
+  "spec": [
+   [
+    "Skjerm",
+    "6,5 tommer"
+   ],
+   [
+    "Bakkamera",
+    "Ett kamera"
+   ],
+   [
+    "Batteri",
+    "27 timer video"
+   ],
+   [
+    "Vekt",
+    "165 gram"
+   ]
+  ],
+  "colors": [
+   {
+    "id": "skyblue",
+    "name": "himmelblå",
+    "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-air-finish-select-skyblue-202509_GEO_EMEA?wid=940&hei=1112&fmt=png-alpha&.v=NUpaQVl1bitSNmJWZUdKdi9QZHhsSTc3enVEMmlQcEEzL2lLSlkvSU10ZGUxZTZNR2J3MXhyUEZGV3E0a2FOMW82dGJIRVZNUndyOWVxbHpaUDhyOEtkYzJyNDZucEFPaGl5YjJKbWpsa042bUNaZ2RZNVFId1Y5Tmlzd29qa2RmbW94YnYxc1YvNXZ4emJGL0IxNFp3",
+    "sw": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-air-finish-skyblue-202509?wid=204&hei=204&fmt=png-alpha&.v=NUpaQVl1bitSNmJWZUdKdi9QZHhsT21tVFlybXN2T002UDJLL1haMER1OGRGZkRIOXlYamJZeXJpMktxS05vTlM0TjRWdzF2UjRGVEY0c3dBQVZ6VGRRV3lGN2F5SDZkZmtGdWJiSTFaSlk"
+   },
+   {
+    "id": "lightgold",
+    "name": "lys gull",
+    "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-air-finish-select-lightgold-202509_GEO_EMEA?wid=940&hei=1112&fmt=png-alpha&.v=NUpaQVl1bitSNmJWZUdKdi9QZHhsQ0FRNjA2a0FndFVGandMdTMzMTI3TzFvbGdlNlcwZkZzVUpFYkVrUDF0U0RuR3ljTkdyZGZYbGg5UG1QeTJVbGQyR2tOUXB3djVMUlZ5MXNlU3Y1SWNjWHFwMDVmK3ZicTBmZndvM2lLdURDZno4WlBwUkNlc2VlZ2FYcnZBTGZ3",
+    "sw": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-air-finish-lightgold-202509?wid=204&hei=204&fmt=png-alpha&.v=NUpaQVl1bitSNmJWZUdKdi9QZHhsQnMzS056eFRBdnowQktWcTVsUjdhSnhweG1tRFR3b1hGVkpTR1M2VGdUZ2Z0anp1U0ROV1BnazZxQU5wMEhtNkdCdzY5VDF6d0dGOEtlUjl4RlNvV0IyUXQrc1F4VFIwcWJZNzNTUVpwSTY"
+   },
+   {
+    "id": "cloudwhite",
+    "name": "skyhvit",
+    "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-air-finish-select-cloudwhite-202509_GEO_EMEA?wid=940&hei=1112&fmt=png-alpha&.v=NUpaQVl1bitSNmJWZUdKdi9QZHhsTS8xdU11cWJCczZ1VVpEY09DWGZFdGgxbFlBMFlXdTA0NWNRWXQyUEZBcktsaDZCRTdwVmZsbUQxU2VUck93NjlvcndIY3JSYzdyTFBYeUJTMjEvdElnKzhGdWJBSGdBSGRVRVpQSExyaUordWRDTS8zYk50Q0FlV0JmQkJLUndn",
+    "sw": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-air-finish-cloudwhite-202509?wid=204&hei=204&fmt=jpeg&qlt=90&.v=NUpaQVl1bitSNmJWZUdKdi9QZHhsREEyKzJRdCszeTd4eXM1d0t0Q3prcEJQZDlpWUhEVWJxVTRVWHlsZWZhd3dtWVNGcjIrOU4wQzh2eEFhR1loWVFJRU9MQ0dZZ21hT2c4eVV2Uk9mcDQ1R2RFUjhJcnE4cmZCODFCNDJCYVE"
+   },
+   {
+    "id": "spaceblack",
+    "name": "stellarsvart",
+    "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-air-finish-select-spaceblack-202509_GEO_EMEA?wid=940&hei=1112&fmt=png-alpha&.v=NUpaQVl1bitSNmJWZUdKdi9QZHhsT1EwWVYrK0M3QzlJTEFOMng5bDMrd1JCUDRISUs0WUFTb0F4S2ZDRE9hUUtsaDZCRTdwVmZsbUQxU2VUck93NjlvcndIY3JSYzdyTFBYeUJTMjEvdElnKzhGdWJBSGdBSGRVRVpQSExyaUplY3I3dWhBYkIrUDllM1FYSVRTVGx3",
+    "sw": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-air-finish-spaceblack-202509?wid=204&hei=204&fmt=png-alpha&.v=NUpaQVl1bitSNmJWZUdKdi9QZHhsRlVVdWt0Q3pMem5ZUVZyY2wyWnpIRkJQZDlpWUhEVWJxVTRVWHlsZWZhdzNuQS9VUFA0QWJZTDZLMFpEdWV5QnBKWXBlVmpuV0Y1YlFRcmhteExqMmhIMmJvcHdjcHk5OEpVeFUwaXBCR0s"
+   }
+  ]
+ },
+ {
+  "id": "p17e",
+  "kind": "std",
+  "name": "iPhone 17e",
+  "line": "Den enkleste og rimeligste.",
+  "nok": 9490,
+  "aud": 1149,
+  "spec": [
+   [
+    "Skjerm",
+    "6,1 tommer"
+   ],
+   [
+    "Bakkamera",
+    "Ett kamera"
+   ],
+   [
+    "Batteri",
+    "26 timer video"
+   ],
+   [
+    "Vekt",
+    "170 gram"
+   ]
+  ],
+  "colors": [
+   {
+    "id": "black",
+    "name": "svart",
+    "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17e-finish-select-black-202603?wid=940&hei=1112&fmt=png-alpha&.v=WEw4Mm90aWNESFd6NGRURjZZeWczZE5sc2lRMHRoVncyYVNaOGVLMmg1VlBZazlJRGVEQWQwTTIwSTJ6bFFLRi8rcENYK21tdXRtQ1lhS2pYNUNvcElYaWdsK3I0azJyRXIvQzRLSzJla2o2Q1FLdUJpbzlycW1pNkwyajhBaDA",
+    "sw": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17e-finish-black-202603?wid=204&hei=204&fmt=jpeg&qlt=90&.v=WEw4Mm90aWNESFd6NGRURjZZeWczVFZSWElYTUNzYk85UlVVOFpXUlhyS2R2MFcza0k4THpqL3RjaVN3V3A5MXZvdUZlR0V0VUdJSjBWaDVNVG95YkwrTG5pdTgvWG52NnE5RjYvR1c4U0U"
+   },
+   {
+    "id": "white",
+    "name": "hvit",
+    "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17e-finish-select-white-202603?wid=940&hei=1112&fmt=png-alpha&.v=WEw4Mm90aWNESFd6NGRURjZZeWczV2JFb21La2tETXNDUUZERmJQcFZtZFBZazlJRGVEQWQwTTIwSTJ6bFFLRi8rcENYK21tdXRtQ1lhS2pYNUNvcElYaWdsK3I0azJyRXIvQzRLSzJla2pHSXJjTmdkLzVIWnVRYmpocXFLZUU",
+    "sw": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17e-finish-white-202603?wid=204&hei=204&fmt=png-alpha&.v=WEw4Mm90aWNESFd6NGRURjZZeWczWVhRRGljdlhraHdlS2F0M2QweW10U2R2MFcza0k4THpqL3RjaVN3V3A5MTAzOVFHb3N0MkVmS01ZcFh0d1Y4R25XdEI2NFhweS93ZVFWWEc1cjZSK1E"
+   },
+   {
+    "id": "soft_pink",
+    "name": "myk rosa",
+    "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17e-finish-select-softpink-202603?wid=940&hei=1112&fmt=png-alpha&.v=WEw4Mm90aWNESFd6NGRURjZZeWczVk9TZFRrcStTaFFFUEl5NVBQdnhTYkNUSFNLYWFuaDRXMkRQUHBjWXViYk01ZlZDa0xRSGNsZGN2cGtrRCtsV0FDcEplT2d6SndHT0tJeEpWbGxTK0FFQ1drQnYvT2p3OWwzT3FGNDJwWVY",
+    "sw": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17e-finish-softpink-202603?wid=204&hei=204&fmt=png-alpha&.v=WEw4Mm90aWNESFd6NGRURjZZeWczZFZvZDJ1djI4c2NIMGlVRHQ0d0crcENJWUhYSlJPSkF2NVVRM0VwQmIwcnEyZjNUVGJXS2hwc2ppcm15ak8xVGxndGlMMVBNTVcrc3R3TWR3cVZXdGQrYWpGdS9XeFgvbS9ITnNYOEhYaG4"
+   }
+  ]
+ }
+];
+const $=id=>document.getElementById(id);
+const kr=n=>Math.round(n).toLocaleString('nb-NO').replace(/\s/g,'\u00a0')+'\u00a0kr';
+const st={place:'syd',kind:'pro',col:{},pick:null};
+try{const s=JSON.parse(localStorage.getItem('gave')||'{}');
+  if(s.place==='nor')st.place='nor'; if(s.kind==='std')st.kind='std';
+  for(const p of PHONES)if(p.colors.some(c=>c.id===s.col?.[p.id]))st.col[p.id]=s.col[p.id];
+  if(PHONES.some(p=>p.id===s.pick))st.pick=s.pick;}catch(e){}
+const save=()=>{try{localStorage.setItem('gave',JSON.stringify(st))}catch(e){}};
+const color=p=>p.colors.find(c=>c.id===st.col[p.id])||p.colors[0];
+const nok=(p,pl=st.place)=>pl==='syd'?Math.round(p.aud*RATE):p.nok;
+const own=p=>Math.max(0,nok(p)-GIFT);
+const ca=()=>st.place==='syd'?'ca. ':'';
+const payText=p=>own(p)?`Du betaler ${ca()}${kr(own(p))}`:'Gratis for deg';
+const press=(el,v)=>el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+
+function priceHTML(p){
+  const t=nok(p),o=own(p),g=Math.min(100,GIFT/t*100);
+  const full=st.place==='syd'?`Pris: A$${p.aud.toLocaleString('en-AU')}, ca. ${kr(t)}.`:`Pris: ${kr(t)}.`;
+  return `<strong>${payText(p)}</strong>
+  <div class="bar" aria-hidden="true"><i style="flex:${g} 0 0"></i>${o?`<i style="flex:${100-g} 0 0"></i>`:''}</div>
+  <small>${full} ${o?`Gaven dekker ${kr(GIFT)}.`:'Gaven dekker alt.'}</small>
+  ${st.place==='syd'?'<button class="link vat" data-info>Mva kan komme i tillegg i tollen</button>':'<small class="vat">Du får den i juni</small>'}`;
+}
+function cards(){
+  $('row').innerHTML=PHONES.filter(p=>p.kind===st.kind).map(p=>{const c=color(p);return `<article class="card" data-id="${p.id}">
+  <h3>${p.name}</h3><p>${p.line}</p>
+  <div class="pic"><img src="${c.img}" referrerpolicy="no-referrer" width="940" height="1112" alt="${p.name} i ${c.name}"></div>
+  <div class="cname">${c.name}</div>
+  <div class="sw" role="group" aria-label="Farge">${p.colors.map(k=>`<button data-c="${k.id}" aria-label="${k.name}" title="${k.name}" aria-pressed="${k===c}"><span><img src="${k.sw}" referrerpolicy="no-referrer" alt=""></span></button>`).join('')}</div>
+  <dl>${p.spec.map(s=>`<dt>${s[0]}</dt><dd>${s[1]}</dd>`).join('')}</dl>
+  <div class="price">${priceHTML(p)}</div>
+  <button class="btn" data-pick aria-pressed="${st.pick===p.id}">${st.pick===p.id?'Valgt':'Velg'}</button></article>`}).join('');
+  arrows();
+}
+function pick(){
+  const p=PHONES.find(x=>x.id===st.pick), shown=p||PHONES[0], c=color(shown);
+  $('pimg').src=c.img; $('pimg').alt=`${shown.name} i ${c.name}`; $('pimg').style.opacity=p?1:.25;
+  $('ptitle').textContent=p?'Ditt valg.':'Du har ikke valgt ennå.';
+  $('pwhat').textContent=p?`${p.name}, 256 GB, ${c.name}. Kjøpes i ${st.place==='syd'?'Sydney':'Norge'}.`:'Trykk «Velg» på telefonen du vil ha.';
+  $('ppay').textContent=p?payText(p):'';
+  $('pben').textContent='Benjamin tar seg av kjøpet når du har bestemt deg. Du kan bytte så mye du vil før det.';
+  $('copy').hidden=!p; $('ok').textContent='';
+}
+function info(){
+  const p=PHONES.find(x=>x.id===st.pick)||PHONES[0], s=nok(p,'syd');
+  $('iex').textContent=`Full pris for ${p.name}, 256 GB, før gaven er trukket fra.`;
+  $('isyd').textContent='ca. '+kr(s); $('inor').textContent=kr(p.nok);
+  $('ivat').textContent=`Mva i tollen kan bli opptil ca. ${kr(s*.25)}`;
+}
+function draw(){press($('place'),st.place);press($('kind'),st.kind);cards();pick();info();save()}
+function arrows(){const r=$('row'),m=r.scrollWidth-r.clientWidth,[a,b]=$('arrows').children;$('arrows').style.visibility=m>8?'':'hidden';a.disabled=r.scrollLeft<8;b.disabled=r.scrollLeft>m-8}
+function move(d){const r=$('row');r.scrollBy({left:d*(r.firstElementChild.offsetWidth+20),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+
+$('place').onclick=e=>{const v=e.target.dataset.v;if(v){const x=$('row').scrollLeft;st.place=v;draw();$('row').scrollLeft=x}};
+$('kind').onclick=e=>{const v=e.target.dataset.v;if(v){st.kind=v;draw();$('row').scrollLeft=0;arrows()}};
+$('row').onclick=e=>{
+  const card=e.target.closest('.card');if(!card)return;const p=PHONES.find(x=>x.id===card.dataset.id);
+  const cb=e.target.closest('[data-c]');
+  if(cb){st.col[p.id]=cb.dataset.c;const c=color(p),im=card.querySelector('.pic img');
+    im.src=c.img;im.alt=`${p.name} i ${c.name}`;card.querySelector('.cname').textContent=c.name;
+    card.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',b===cb));pick();save()}
+  if(e.target.closest('[data-pick]')){st.pick=p.id;const x=$('row').scrollLeft;draw();$('row').scrollLeft=x;$('valg').scrollIntoView()}
+};
+$('row').onscroll=arrows;
+$('row').onkeydown=e=>{if(e.target===$('row')&&/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}};
+$('arrows').onclick=e=>{const b=e.target.closest('button');if(b)move(+b.dataset.d)};
+addEventListener('resize',arrows);
+document.addEventListener('click',e=>{if(e.target.closest('[data-info]')){info();$('info').showModal();$('info').scrollTop=0}});
+$('close').onclick=()=>$('info').close();
+$('info').onclick=e=>{if(e.target===$('info'))$('info').close()};
+$('copy').onclick=async()=>{
+  const p=PHONES.find(x=>x.id===st.pick),t=`Hei! Jeg har bestemt meg: ${p.name}, 256 GB, ${color(p).name}, kjøpt i ${st.place==='syd'?'Sydney':'Norge'}. ${own(p)?`Jeg betaler ${ca()}${kr(own(p))} selv.`:'Gaven dekker alt.'}`;
+  let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+  $('ok').textContent=ok?'Kopiert. Lim det inn i en melding til Benjamin.':t;
+};
+$('four').innerHTML=PHONES[0].colors.map(c=>`<img src="${c.img}" referrerpolicy="no-referrer" width="940" height="1112" alt="">`).join('');
+draw();
+addEventListener('load',()=>PHONES.forEach(p=>p.colors.forEach(c=>{const i=new Image();i.referrerPolicy='no-referrer';i.src=c.img})));
+}
+</script>
+</body>
+</html>
