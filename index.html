@@ -117,14 +117,14 @@ dialog::backdrop{background:#00000073;backdrop-filter:blur(8px)}
 <header>
   <h1>God jul, Carolina.</h1>
   <p>Du får 13&nbsp;500&nbsp;kr til en ny iPhone. Velg den du vil ha.</p>
-  <p class="from">Fra Benjamin, Norely, Mamma og Bestemor</p>
+  <p class="from">Fra Norely, Benjamin, Mamma og Bestemor</p>
   <div class="four" id="four" role="img" aria-label="iPhone 18 Pro i alle fire farger"></div>
 </header>
 
 <main>
 <section class="shop" id="velg">
   <div class="top">
-    <div><h2>Finn din iPhone.</h2><p>Alle har 256 GB. Koster telefonen mer enn 13&nbsp;500&nbsp;kr, betaler du resten selv.</p></div>
+    <div><h2>Finn din iPhone.</h2><p>Vi dekker opptil 13&nbsp;500&nbsp;kr av telefonen. Alle har 256 GB.</p></div>
     <div class="seg" id="kind" role="group" aria-label="Modeller"><button data-v="pro">Pro</button><button data-v="std">Uten Pro</button></div>
   </div>
   <div class="row" id="row" tabindex="0" aria-label="iPhone-modeller"></div>
@@ -196,6 +196,7 @@ dialog::backdrop{background:#00000073;backdrop-filter:blur(8px)}
 <script>
 {
 const GIFT=13500, RATE=6.4641; // NOK per AUD, Norges Bank 2026-12-23
+const SLACK=100; // Er prisen bare så vidt over gaven, dekker vi det også
 const PHONES=[
  {
   "id": "p18pro",
@@ -468,17 +469,17 @@ try{const s=JSON.parse(localStorage.getItem('gave')||'{}');
 const save=()=>{try{localStorage.setItem('gave',JSON.stringify(st))}catch(e){}};
 const color=p=>p.colors.find(c=>c.id===st.col[p.id])||p.colors[0];
 const nok=(p,pl=st.place)=>pl==='syd'?Math.round(p.aud*RATE):p.nok;
-const own=p=>Math.max(0,nok(p)-GIFT);
+const own=p=>{const o=nok(p)-GIFT;return o>SLACK?o:0};
 const ca=()=>st.place==='syd'?'ca. ':'';
 const payText=p=>own(p)?`Du betaler ${ca()}${kr(own(p))}`:'Gratis for deg';
 const press=(el,v)=>el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
 
 function priceHTML(p){
-  const t=nok(p),o=own(p),g=Math.min(100,GIFT/t*100);
+  const t=nok(p),o=own(p),g=o?GIFT/t*100:100;
   const full=st.place==='syd'?`Pris: A$${p.aud.toLocaleString('en-AU')}, ca. ${kr(t)}.`:`Pris: ${kr(t)}.`;
   return `<strong>${payText(p)}</strong>
   <div class="bar" aria-hidden="true"><i style="flex:${g} 0 0"></i>${o?`<i style="flex:${100-g} 0 0"></i>`:''}</div>
-  <small>${full} ${o?`Gaven dekker ${kr(GIFT)}.`:'Gaven dekker alt.'}</small>
+  <small>${full} ${o?`Vi dekker ${kr(GIFT)}.`:'Vi dekker alt.'}</small>
   ${st.place==='syd'?'<button class="link vat" data-info>Mva kan komme i tillegg i tollen</button>':'<small class="vat">Du får den i juni</small>'}`;
 }
 function cards(){
