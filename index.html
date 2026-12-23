@@ -55,6 +55,9 @@ header .from{color:var(--soft);font-size:17px}
 .sw span{width:32px;height:32px;border-radius:50%;padding:3px;border:2px solid transparent}
 .sw img{border-radius:50%;width:100%;height:100%}
 .sw [aria-pressed=true] span{border-color:var(--blue)}
+.sw :disabled{cursor:not-allowed;position:relative}.sw :disabled span{opacity:.35}
+.sw :disabled::after{content:"";position:absolute;width:34px;height:2px;background:var(--soft);transform:rotate(-45deg)}
+.note{padding:0 var(--gut);color:var(--soft);font-size:15px;max-width:calc(44em + 2*var(--gut))}
 dl{margin:0;border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:auto 1fr;gap:5px 16px;font-size:15px}
 dt{color:var(--soft)}dd{margin:0;text-align:right}
 .price{border-top:1px solid var(--line);padding-top:16px;margin-top:auto}
@@ -128,6 +131,7 @@ dialog::backdrop{background:#00000073;backdrop-filter:blur(8px)}
     <div class="seg" id="kind" role="group" aria-label="Modeller"><button data-v="pro">Pro</button><button data-v="std">Uten Pro</button></div>
   </div>
   <div class="row" id="row" tabindex="0" aria-label="iPhone-modeller"></div>
+  <p class="note" id="note">Den vanlige iPhone 18 er ikke lansert ennå. Ifølge Bloomberg kommer den trolig i februar eller mars 2027, så du kan også vente på den.</p>
   <div class="arrows" id="arrows">
     <button data-d="-1" aria-label="Forrige modell"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="m11.500 3-6 6 6 6"/></svg></button>
     <button data-d="1" aria-label="Neste modell"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="m6.500 3 6 6-6 6"/></svg></button>
@@ -149,6 +153,7 @@ dialog::backdrop{background:#00000073;backdrop-filter:blur(8px)}
 
 <footer>
   <p>Priser fra Apples nettbutikker i Norge og Australia 23. desember 2026. Sydney-prisene er regnet om med Norges Banks kurs samme dag: 1 australsk dollar = 6,4641 kr. Beløpet kan endre seg litt med kursen.</p>
+  <p>Apple selger ikke iPhone 17 Pro lenger. Prisene på den er fra Elkjøp, Proshop, NetOnNet og The Good Guys 23. desember 2026. Det er få igjen, så pris og lager kan endre seg fort.</p>
   <p>Batteritid er opptil så mange timer med videoavspilling, ifølge Apple. Bildene kommer fra Apple. Dette er en privat gaveside, ikke en side fra Apple.</p>
 </footer>
 
@@ -299,6 +304,72 @@ const PHONES=[
     "name": "svart",
     "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-18-pro-max-finish-select-black-202609?wid=940&hei=1112&fmt=png-alpha&.v=UmkydCsrWUVqOXF2VEM2dzB6cklhWUQ2cmRnWCtSNmVDd2t4cWxWSnIvNmxIMGwrWFVjeE1VUlRMRWVWaXVleHNjcXQ1U2FBY2RzWU80SEN4Z1NYZXA4TndFSGFWdWZMa21CRXlrUm45elpxZTk0czYvTGlFaFJ6MUo4NytKelc",
     "sw": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-18-pro-finish-black-202609?wid=204&hei=204&fmt=jpeg&qlt=90&.v=ODB3TEdtbk8ybkd3clM3dWVML3VCV1ZaS1ZvS0ZkR2xDRmp5YmZDQUZyOUovbVhiS294TXpHSGpLc2NwMkpLUUNBd3lOUFpnTTVCeDVDYzlNNEhMcFk5U1JYeElkSE9EdTNocFJsOFluWE95YVJkN0NIaTlBVkU3Z1FZNkZtM3M"
+   }
+  ]
+ },
+ {
+  "id": "p17pro",
+  "kind": "pro",
+  "name": "iPhone 17 Pro",
+  "last": true,
+  "line": "Fjorårets Pro. Apple har sluttet å selge den, men noen butikker har den igjen.",
+  "spec": [
+   [
+    "Skjerm",
+    "6,3 tommer"
+   ],
+   [
+    "Bakkamera",
+    "Tre kameraer, 8x optisk zoom inn"
+   ],
+   [
+    "Batteri",
+    "31 timer video"
+   ],
+   [
+    "Vekt",
+    "204 gram"
+   ]
+  ],
+  "colors": [
+   {
+    "id": "silver",
+    "name": "sølv",
+    "syd": null,
+    "nor": {
+     "price": 14990,
+     "shop": "Proshop"
+    },
+    "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-pro-finish-select-silver-202509?wid=940&hei=1112&fmt=png-alpha",
+    "sw": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-pro-finish-silver-202509?wid=204&hei=204&fmt=png-alpha"
+   },
+   {
+    "id": "deepblue",
+    "name": "dypblå",
+    "syd": {
+     "price": 1799,
+     "shop": "The Good Guys"
+    },
+    "nor": {
+     "price": 14287,
+     "shop": "Elkjøp"
+    },
+    "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-pro-finish-select-deepblue-202509?wid=940&hei=1112&fmt=png-alpha",
+    "sw": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-pro-finish-deepblue-202509?wid=204&hei=204&fmt=png-alpha"
+   },
+   {
+    "id": "cosmicorange",
+    "name": "kosmisk oransje",
+    "syd": {
+     "price": 1799,
+     "shop": "The Good Guys"
+    },
+    "nor": {
+     "price": 14290,
+     "shop": "NetOnNet"
+    },
+    "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-pro-finish-select-cosmicorange-202509?wid=940&hei=1112&fmt=png-alpha",
+    "sw": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-pro-finish-cosmicorange-202509?wid=204&hei=204&fmt=png-alpha"
    }
   ]
  },
@@ -467,8 +538,10 @@ try{const s=JSON.parse(localStorage.getItem('gave')||'{}');
   for(const p of PHONES)if(p.colors.some(c=>c.id===s.col?.[p.id]))st.col[p.id]=s.col[p.id];
   if(PHONES.some(p=>p.id===s.pick))st.pick=s.pick;}catch(e){}
 const save=()=>{try{localStorage.setItem('gave',JSON.stringify(st))}catch(e){}};
-const color=p=>p.colors.find(c=>c.id===st.col[p.id])||p.colors[0];
-const nok=(p,pl=st.place)=>pl==='syd'?Math.round(p.aud*RATE):p.nok;
+const has=(c,pl=st.place)=>c[pl]!==null; // null: fargen er ikke på lager der
+const color=p=>p.colors.find(c=>c.id===st.col[p.id]&&has(c))||p.colors.find(c=>has(c));
+const offer=(p,pl=st.place)=>{const c=color(p);return c[pl]===null?null:c[pl]||{price:pl==='syd'?p.aud:p.nok}};
+const nok=(p,pl=st.place)=>{const o=offer(p,pl);return o&&(pl==='syd'?Math.round(o.price*RATE):o.price)};
 const own=p=>{const o=nok(p)-GIFT;return o>SLACK?o:0};
 const ca=()=>st.place==='syd'?'ca. ':'';
 const payText=p=>own(p)?`Du betaler ${ca()}${kr(own(p))}`:'Gratis for deg';
@@ -476,18 +549,19 @@ const press=(el,v)=>el.querySelectorAll('button').forEach(b=>b.setAttribute('ari
 
 function priceHTML(p){
   const t=nok(p),o=own(p),g=o?GIFT/t*100:100;
-  const full=st.place==='syd'?`Pris: A$${p.aud.toLocaleString('en-AU')}, ca. ${kr(t)}.`:`Pris: ${kr(t)}.`;
+  const f=offer(p),shop=f.shop?` hos ${f.shop}`:'';
+  const full=st.place==='syd'?`Pris: A$${f.price.toLocaleString('en-AU')}${shop}, ca. ${kr(t)}.`:`Pris: ${kr(t)}${shop}.`;
   return `<strong>${payText(p)}</strong>
   <div class="bar" aria-hidden="true"><i style="flex:${g} 0 0"></i>${o?`<i style="flex:${100-g} 0 0"></i>`:''}</div>
   <small>${full} ${o?`Vi dekker ${kr(GIFT)}.`:'Vi dekker alt.'}</small>
-  ${st.place==='syd'?'<button class="link vat" data-info>Mva kan komme i tillegg i tollen</button>':'<small class="vat">Du får den i juni</small>'}`;
+  ${st.place==='syd'?'<button class="link vat" data-info>Mva kan komme i tillegg i tollen</button>':`<small class="vat">${p.last?'Må kjøpes før den blir utsolgt. Du får den i juni':'Du får den i juni'}</small>`}`;
 }
 function cards(){
   $('row').innerHTML=PHONES.filter(p=>p.kind===st.kind).map(p=>{const c=color(p);return `<article class="card" data-id="${p.id}">
   <h3>${p.name}</h3><p>${p.line}</p>
   <div class="pic"><img src="${c.img}" referrerpolicy="no-referrer" width="940" height="1112" alt="${p.name} i ${c.name}"></div>
   <div class="cname">${c.name}</div>
-  <div class="sw" role="group" aria-label="Farge">${p.colors.map(k=>`<button data-c="${k.id}" aria-label="${k.name}" title="${k.name}" aria-pressed="${k===c}"><span><img src="${k.sw}" referrerpolicy="no-referrer" alt=""></span></button>`).join('')}</div>
+  <div class="sw" role="group" aria-label="Farge">${p.colors.map(k=>`<button data-c="${k.id}" aria-label="${k.name}${has(k)?'':', ikke på lager her'}" title="${k.name}${has(k)?'':', ikke på lager her'}" aria-pressed="${k===c}" ${has(k)?'':'disabled'}><span><img src="${k.sw}" referrerpolicy="no-referrer" alt=""></span></button>`).join('')}</div>
   <dl>${p.spec.map(s=>`<dt>${s[0]}</dt><dd>${s[1]}</dd>`).join('')}</dl>
   <div class="price">${priceHTML(p)}</div>
   <button class="btn" data-pick aria-pressed="${st.pick===p.id}">${st.pick===p.id?'Valgt':'Velg'}</button></article>`}).join('');
@@ -499,16 +573,17 @@ function pick(){
   $('ptitle').textContent=p?'Ditt valg.':'Du har ikke valgt ennå.';
   $('pwhat').textContent=p?`${p.name}, 256 GB, ${c.name}. Kjøpes i ${st.place==='syd'?'Sydney':'Norge'}.`:'Trykk «Velg» på telefonen du vil ha.';
   $('ppay').textContent=p?payText(p):'';
-  $('pben').textContent='Benjamin tar seg av kjøpet når du har bestemt deg. Du kan bytte så mye du vil før det.';
+  $('pben').textContent='Benjamin tar seg av kjøpet når du har bestemt deg. '+(p?.last?'Det er få igjen av denne modellen, så si fra raskt.':'Du kan bytte så mye du vil før det.');
   $('copy').hidden=!p; $('ok').textContent='';
 }
 function info(){
   const p=PHONES.find(x=>x.id===st.pick)||PHONES[0], s=nok(p,'syd');
   $('iex').textContent=`Full pris for ${p.name}, 256 GB, før gaven er trukket fra.`;
-  $('isyd').textContent='ca. '+kr(s); $('inor').textContent=kr(p.nok);
-  $('ivat').textContent=`Mva i tollen kan bli opptil ca. ${kr(s*.25)}`;
+  const n=nok(p,'nor');
+  $('isyd').textContent=s?'ca. '+kr(s):'Ikke på lager'; $('inor').textContent=n?kr(n):'Ikke på lager';
+  $('ivat').textContent=s?`Mva i tollen kan bli opptil ca. ${kr(s*.25)}`:`Gjelder fargen ${color(p).name}`;
 }
-function draw(){press($('place'),st.place);press($('kind'),st.kind);cards();pick();info();save()}
+function draw(){press($('place'),st.place);press($('kind'),st.kind);$('note').hidden=st.kind!=='std';cards();pick();info();save()}
 function arrows(){const r=$('row'),m=r.scrollWidth-r.clientWidth,[a,b]=$('arrows').children;$('arrows').style.visibility=m>8?'':'hidden';a.disabled=r.scrollLeft<8;b.disabled=r.scrollLeft>m-8}
 function move(d){const r=$('row');r.scrollBy({left:d*(r.firstElementChild.offsetWidth+20),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 
@@ -519,6 +594,7 @@ $('row').onclick=e=>{
   const cb=e.target.closest('[data-c]');
   if(cb){st.col[p.id]=cb.dataset.c;const c=color(p),im=card.querySelector('.pic img');
     im.src=c.img;im.alt=`${p.name} i ${c.name}`;card.querySelector('.cname').textContent=c.name;
+    card.querySelector('.price').innerHTML=priceHTML(p);
     card.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',b===cb));pick();save()}
   if(e.target.closest('[data-pick]')){st.pick=p.id;const x=$('row').scrollLeft;draw();$('row').scrollLeft=x;$('valg').scrollIntoView()}
 };
