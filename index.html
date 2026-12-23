@@ -8,7 +8,7 @@
 <style>
 :root{color-scheme:light;--ink:#1d1d1f;--soft:#6e6e73;--line:#d2d2d7;--fog:#f5f5f7;--blue:#0071e3;--link:#0066cc;--gut:max(20px,calc((100vw - 1120px)/2))}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
+html{scroll-behavior:smooth;scroll-padding-top:57px}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;letter-spacing:-.022em;line-height:1.07;text-wrap:balance}
@@ -32,6 +32,8 @@ nav b{font-weight:600;margin-right:auto;white-space:nowrap}
 .seg button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #0003;font-weight:600}
 .i{flex:none;width:44px;height:44px;display:grid;place-items:center;color:var(--link)}
 .i svg{width:24px;height:24px}
+.cartbtn{position:relative;margin-left:-8px}
+.cartbtn b{position:absolute;top:3px;right:1px;min-width:18px;height:18px;border-radius:9px;background:var(--blue);color:#fff;font-size:12px;line-height:18px;text-align:center;padding:0 4px;margin:0}
 
 header{text-align:center;padding:clamp(40px,7vw,80px) 20px 0;overflow:hidden}
 header p{font-size:clamp(19px,2.6vw,25px);line-height:1.3;max-width:30em;margin:16px auto 0;text-wrap:balance}
@@ -68,6 +70,13 @@ dt{color:var(--soft)}dd{margin:0;text-align:right}
 .price small{display:block;font-size:14px;line-height:1.45;color:var(--soft)}
 .price .vat{min-height:44px;font-size:14px}
 .card .btn{margin-top:10px;width:100%}
+.acc .card{flex-basis:min(340px,84vw)}
+.acc .pic{height:270px}
+.acc .pic img{height:270px;width:100%}
+.opt{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;margin:0 0 16px}
+.opt button{border:1px solid #86868b;border-radius:14px;padding:10px 14px;text-align:left;font-size:15px;line-height:1.35}
+.opt [aria-pressed=true]{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.opt span{display:block;color:var(--soft);font-size:14px}
 .arrows{display:flex;justify-content:flex-end;gap:12px;padding:0 var(--gut)}
 .arrows button{width:44px;height:44px;border-radius:50%;background:#d2d2d7a3;display:grid;place-items:center}
 .arrows button:disabled{opacity:.35;cursor:default}
@@ -76,11 +85,22 @@ dt{color:var(--soft)}dd{margin:0;text-align:right}
 .pick{padding:clamp(56px,8vw,104px) var(--gut);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
 .pick .big{height:clamp(300px,42vw,480px);margin:0 auto;object-fit:contain}
 .pick .what{font-size:21px;line-height:1.35;margin-top:18px}
-.pick .pay{font-size:28px;font-weight:600;letter-spacing:-.02em;margin-top:4px;line-height:1.2}
+.pick .pay{font-size:28px;font-weight:600;letter-spacing:-.02em;margin-top:18px;line-height:1.2}
+.cart{list-style:none;margin:20px 0 0;padding:0;text-align:left}
+.cart li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cart li>span:first-child{flex:1}
+.cart b{display:block;font-weight:600}
+.cart small{display:block;font-size:14px;line-height:1.4;color:var(--soft)}
+.cart .kr{white-space:nowrap;text-align:right}
+.cart button{flex:none;width:44px;height:44px;margin-right:-12px;display:grid;place-items:center;color:var(--soft)}
+.cart button svg{width:14px;height:14px}
+.cart .t{border:0;padding:12px 0 0;color:var(--soft)}.cart .t+.t{padding-top:4px}
+.pick .more{margin-top:16px;min-height:44px}
 .pick .ben{margin-top:18px;color:var(--soft);max-width:28em}
 .pick .btn{margin-top:22px}
 .pick .ok{display:block;min-height:1.5em;margin-top:10px;font-size:15px;color:var(--soft)}
 @media(max-width:720px){.pick{grid-template-columns:minmax(0,1fr);text-align:center}.pick .ben{margin-inline:auto}.top{align-items:start}nav .seg button{padding:0 14px}}
+@media(max-width:480px){nav div.in>b{display:none}nav .seg{margin-right:auto}}
 
 footer{background:var(--fog);color:var(--soft);font-size:13px;padding:24px var(--gut) 40px}
 footer p+p{margin-top:8px}
@@ -115,6 +135,7 @@ dialog::backdrop{background:#00000073;backdrop-filter:blur(8px)}
     <button data-v="syd">Sydney</button><button data-v="nor">Norge</button>
   </div>
   <button class="i" data-info aria-label="Fordeler og ulemper med Sydney og Norge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 11v6"/><circle cx="12" cy="7.500" r=".6" fill="currentColor"/></svg></button>
+  <button class="i cartbtn" id="cartbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 8h14l1 13H4z"/><path d="M8.500 10.500V6.500a3.500 3.500 0 0 1 7 0v4"/></svg><b id="count" hidden></b></button>
 </div></nav>
 
 <header>
@@ -127,25 +148,27 @@ dialog::backdrop{background:#00000073;backdrop-filter:blur(8px)}
 <main>
 <section class="shop" id="velg">
   <div class="top">
-    <div><h2>Finn din iPhone.</h2><p>Vi dekker opptil 13&nbsp;500&nbsp;kr av telefonen. Alle har 256 GB.</p></div>
-    <div class="seg" id="kind" role="group" aria-label="Modeller"><button data-v="pro">Pro</button><button data-v="std">Uten Pro</button></div>
+    <div><h2 id="shead"></h2><p id="sline"></p></div>
+    <div class="seg" id="kind" role="group" aria-label="Hva vil du se?"><button data-v="pro">Pro</button><button data-v="std">Uten Pro</button><button data-v="acc">Tilbehør</button></div>
   </div>
-  <div class="row" id="row" tabindex="0" aria-label="iPhone-modeller"></div>
+  <div class="row" id="row" tabindex="0" aria-label="Utvalg"></div>
   <p class="note" id="note">Den vanlige iPhone 18 er ikke lansert ennå. Ifølge Bloomberg kommer den trolig i februar eller mars 2027, så du kan også vente på den.</p>
   <div class="arrows" id="arrows">
-    <button data-d="-1" aria-label="Forrige modell"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="m11.500 3-6 6 6 6"/></svg></button>
-    <button data-d="1" aria-label="Neste modell"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="m6.500 3 6 6-6 6"/></svg></button>
+    <button data-d="-1" aria-label="Forrige"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="m11.500 3-6 6 6 6"/></svg></button>
+    <button data-d="1" aria-label="Neste"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="m6.500 3 6 6-6 6"/></svg></button>
   </div>
 </section>
 
-<section class="pick" id="valg" aria-live="polite">
+<section class="pick" id="valg">
   <img class="big" id="pimg" referrerpolicy="no-referrer" alt="">
   <div>
-    <h2 id="ptitle"></h2>
+    <h2 id="ptitle" tabindex="-1"></h2>
     <p class="what" id="pwhat"></p>
-    <p class="pay" id="ppay"></p>
+    <ul class="cart" id="cart"></ul>
+    <button class="link more" id="more"></button>
+    <p class="pay" id="ppay" aria-live="polite"></p>
     <p class="ben" id="pben"></p>
-    <button class="btn" id="copy">Kopier valget til Benjamin</button>
+    <button class="btn" id="copy">Kopier listen til Benjamin</button>
     <span class="ok" id="ok" role="status"></span>
   </div>
 </section>
@@ -154,7 +177,8 @@ dialog::backdrop{background:#00000073;backdrop-filter:blur(8px)}
 <footer>
   <p>Priser fra Apples nettbutikker i Norge og Australia 23. desember 2026. Sydney-prisene er regnet om med Norges Banks kurs samme dag: 1 australsk dollar = 6,4641 kr. Beløpet kan endre seg litt med kursen.</p>
   <p>Apple selger ikke iPhone 17 Pro lenger. Prisene på den er fra Elkjøp, Proshop, NetOnNet og The Good Guys 23. desember 2026. Det er få igjen, så pris og lager kan endre seg fort.</p>
-  <p>Batteritid er opptil så mange timer med videoavspilling, ifølge Apple. Bildene kommer fra Apple. Dette er en privat gaveside, ikke en side fra Apple.</p>
+  <p>Tilbehør: priser fra Apple, Strike, Officeworks og Teknikmagasinet 23. desember 2026. Frakt kan komme i tillegg.</p>
+  <p>Batteritid er opptil så mange timer med videoavspilling, ifølge Apple. Bildene kommer fra Apple og butikkene som selger tilbehøret. Dette er en privat gaveside, ikke en side fra Apple.</p>
 </footer>
 
 <dialog id="info" aria-labelledby="ihead">
@@ -179,6 +203,7 @@ dialog::backdrop{background:#00000073;backdrop-filter:blur(8px)}
           <li>Du får ikke norsk reklamasjonsrett. Australsk lov beskytter deg også, men da må du klage til butikken i Australia.</li>
           <li>Telefonen koster mer enn 6&nbsp;000&nbsp;kr. Da skal du si fra i tollen når du flytter hjem, og du kan måtte betale 25 % mva. Har du bodd i utlandet i minst ett år sammenhengende, kan du slippe.</li>
           <li>Prisen i kroner følger dollarkursen.</li>
+          <li>En lader herfra har australsk støpsel, så du trenger en overgang i Norge.</li>
         </ul></section>
       <section><h3>Kjøpe i Norge</h3>
         <h4>Fordeler</h4><ul>
@@ -186,12 +211,13 @@ dialog::backdrop{background:#00000073;backdrop-filter:blur(8px)}
           <li>Garanti og reparasjon er enkelt når du bor i Norge.</li>
           <li>Du slipper toll og ekstra mva på vei hjem.</li>
           <li>Kjøper vi først i juni, kan du ombestemme deg helt til da.</li>
-          <li>Det er kort tid til neste modell. Apple pleier å lansere nye Pro-modeller i september, så du kan vente og velge den i stedet.</li>
+          <li>Neste modell kommer trolig i september. Da kan prisen på dagens modell gå ned.</li>
+          <li>Du kan også vente litt til og velge den aller nyeste modellen.</li>
         </ul>
         <h4>Ulemper</h4><ul class="con">
           <li>Du må vente til vi er hjemme i juni.</li>
           <li>Prisen i butikken er høyere enn i Sydney.</li>
-          <li>Prisen kan endre seg før juni.</li>
+          <li>Prisen kan også gå opp før juni.</li>
         </ul></section>
     </div>
     <p class="src">Kilder: <a href="https://www.apple.com/legal/warranty/">Apples garanti</a>, <a href="https://www.toll.no/no/handle-i-utlandet/verdigrensa">Tolletaten om verdigrensen</a>, <a href="https://www.toll.no/no/flytte-til-eller-fra-norge/flyttegods">Tolletaten om flyttegods</a>, <a href="https://lovdata.no/dokument/NL/lov/2002-06-21-34">forbrukerkjøpsloven</a>, <a href="https://www.accc.gov.au/consumers/buying-products-and-services/consumer-rights-and-guarantees">ACCC</a>.</p>
@@ -484,57 +510,65 @@ const PHONES=[
   ]
  },
  {
-  "id": "p17e",
-  "kind": "std",
-  "name": "iPhone 17e",
-  "line": "Den enkleste og rimeligste.",
-  "nok": 9490,
-  "aud": 1149,
+  "id": "brukt",
+  "kind": "pro",
+  "name": "iPhone 18 Pro, brukt",
+  "used": true,
+  "like": "p18pro",
+  "line": "Nyeste modell, men brukt. Benjamin bruker en KI-agent til å lete etter en god en.",
   "spec": [
    [
-    "Skjerm",
-    "6,1 tommer"
+    "Fordel",
+    "Kan bli billigere enn ny"
    ],
    [
-    "Bakkamera",
-    "Ett kamera"
+    "Ulempe",
+    "Kortere eller ingen garanti"
    ],
    [
-    "Batteri",
-    "26 timer video"
+    "Sjekkes",
+    "Batteri, skjerm og lås"
    ],
    [
-    "Vekt",
-    "170 gram"
+    "Farge",
+    "Etter hva som finnes"
    ]
   ],
   "colors": [
    {
+    "id": "burgundy",
+    "name": "burgunder",
+    "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-18-pro-finish-select-burgundy-202609?wid=940&hei=1112&fmt=png-alpha&.v=ODB3TEdtbk8ybkd3clM3dWVML3VCVmtqbnQyNWMvcld5Yy9DTnQyVUlQYWlwUGhxdXZuRTRGejlubW1oYWpjbUJ2MUJtQ2VhYWlBc1UxbHhMSzFTQjhlcC9qYU9xUXZmS1NmbGxtTVBCNVAvWncyUEszSEVwdS9nWVBDSFpPZmY",
+    "sw": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-18-pro-finish-burgundy-202609?wid=204&hei=204&fmt=jpeg&qlt=90&.v=ODB3TEdtbk8ybkd3clM3dWVML3VCWTZyb1BEN2EzUUhnUXpZR1VvaUM2KzAxWnZ0WlVsMlFIdFpwcU9iZEJOWGxIdGZMeXlzRHpBNW9PZUxLVVpMTjlwSnBqTDVYSXVTWU9FenJlSGM5TVV6ZGNvY1U4Tm1vSnV2eFFpNGJhM0M"
+   },
+   {
+    "id": "glacier",
+    "name": "isbre",
+    "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-18-pro-finish-select-glacier-202609?wid=940&hei=1112&fmt=png-alpha&.v=ODB3TEdtbk8ybkd3clM3dWVML3VCZFJQQXM4NUJneHhVVGhBeWh4RFRuMmd4MlArR3d3Tzc0cVhQN3J0NEdPb1gyaWxBVG1PRTU2YzhCN2c2emhzWHZ5ZTZTY3RKM0U0VzN2UzRGTGtzQ3BSTWlHRk01TzQ3QWhsMHdBb0NQZkk",
+    "sw": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-18-pro-finish-glacier-202609?wid=204&hei=204&fmt=jpeg&qlt=90&.v=ODB3TEdtbk8ybkd3clM3dWVML3VCVFpDdjI3ZUEvbzhld1VHbFFLeXU1aGJFRWJOTDZtcTVkYjg4WmxWRXJUTndtWVNGcjIrOU4wQzh2eEFhR1loWVNFaG0rSGxhQUdKVWhrYUxoYldrTlVOZUREZHo5NWRkNjJHQmxJVjVWcTk"
+   },
+   {
+    "id": "silver",
+    "name": "sølv",
+    "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-18-pro-finish-select-silver-202609?wid=940&hei=1112&fmt=png-alpha&.v=ODB3TEdtbk8ybkd3clM3dWVML3VCVGJOdEdsYjE3KzExOGFjT0NXdW5CRXlFVTNWQ2NHZnVQZ1ZHVERRSkREclQ5NVJ4OStiQklybHZqYkJwOUI0UWdxbzNTY3U5ODZDSkhYT1hNS1JHaWNmOVR5UGFsc2xtOXNhVml5ZmhaTkg",
+    "sw": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-18-pro-finish-silver-202609?wid=204&hei=204&fmt=jpeg&qlt=90&.v=ODB3TEdtbk8ybkd3clM3dWVML3VCUWZJcUltV3h5NmZxclM5eUVVMVFBQnhweG1tRFR3b1hGVkpTR1M2VGdUZ1BXczhpOGc4aE52a3A4NHJCbVZoRDZXZ1FBWElGVXloQlE3cWlyZTZMWko3bFdoTHpjZjNlVkJKREY0Q2JoYlQ"
+   },
+   {
     "id": "black",
     "name": "svart",
-    "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17e-finish-select-black-202603?wid=940&hei=1112&fmt=png-alpha&.v=WEw4Mm90aWNESFd6NGRURjZZeWczZE5sc2lRMHRoVncyYVNaOGVLMmg1VlBZazlJRGVEQWQwTTIwSTJ6bFFLRi8rcENYK21tdXRtQ1lhS2pYNUNvcElYaWdsK3I0azJyRXIvQzRLSzJla2o2Q1FLdUJpbzlycW1pNkwyajhBaDA",
-    "sw": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17e-finish-black-202603?wid=204&hei=204&fmt=jpeg&qlt=90&.v=WEw4Mm90aWNESFd6NGRURjZZeWczVFZSWElYTUNzYk85UlVVOFpXUlhyS2R2MFcza0k4THpqL3RjaVN3V3A5MXZvdUZlR0V0VUdJSjBWaDVNVG95YkwrTG5pdTgvWG52NnE5RjYvR1c4U0U"
-   },
-   {
-    "id": "white",
-    "name": "hvit",
-    "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17e-finish-select-white-202603?wid=940&hei=1112&fmt=png-alpha&.v=WEw4Mm90aWNESFd6NGRURjZZeWczV2JFb21La2tETXNDUUZERmJQcFZtZFBZazlJRGVEQWQwTTIwSTJ6bFFLRi8rcENYK21tdXRtQ1lhS2pYNUNvcElYaWdsK3I0azJyRXIvQzRLSzJla2pHSXJjTmdkLzVIWnVRYmpocXFLZUU",
-    "sw": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17e-finish-white-202603?wid=204&hei=204&fmt=png-alpha&.v=WEw4Mm90aWNESFd6NGRURjZZeWczWVhRRGljdlhraHdlS2F0M2QweW10U2R2MFcza0k4THpqL3RjaVN3V3A5MTAzOVFHb3N0MkVmS01ZcFh0d1Y4R25XdEI2NFhweS93ZVFWWEc1cjZSK1E"
-   },
-   {
-    "id": "soft_pink",
-    "name": "myk rosa",
-    "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17e-finish-select-softpink-202603?wid=940&hei=1112&fmt=png-alpha&.v=WEw4Mm90aWNESFd6NGRURjZZeWczVk9TZFRrcStTaFFFUEl5NVBQdnhTYkNUSFNLYWFuaDRXMkRQUHBjWXViYk01ZlZDa0xRSGNsZGN2cGtrRCtsV0FDcEplT2d6SndHT0tJeEpWbGxTK0FFQ1drQnYvT2p3OWwzT3FGNDJwWVY",
-    "sw": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17e-finish-softpink-202603?wid=204&hei=204&fmt=png-alpha&.v=WEw4Mm90aWNESFd6NGRURjZZeWczZFZvZDJ1djI4c2NIMGlVRHQ0d0crcENJWUhYSlJPSkF2NVVRM0VwQmIwcnEyZjNUVGJXS2hwc2ppcm15ak8xVGxndGlMMVBNTVcrc3R3TWR3cVZXdGQrYWpGdS9XeFgvbS9ITnNYOEhYaG4"
+    "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-18-pro-finish-select-black-202609?wid=940&hei=1112&fmt=png-alpha&.v=ODB3TEdtbk8ybkd3clM3dWVML3VCWEQvUEQ2K0RlZDNJelh6T1hiakdBdytYcDJJakhmeWdzWGE3eWZweldlbU01ZlZDa0xRSGNsZGN2cGtrRCtsV0tMSEdWSm02WG9JS0VxaEpJQnZwSFF4aU04bVBaVGpXenUzcE1tZ0JTTWk",
+    "sw": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-18-pro-finish-black-202609?wid=204&hei=204&fmt=jpeg&qlt=90&.v=ODB3TEdtbk8ybkd3clM3dWVML3VCV1ZaS1ZvS0ZkR2xDRmp5YmZDQUZyOUovbVhiS294TXpHSGpLc2NwMkpLUUNBd3lOUFpnTTVCeDVDYzlNNEhMcFk5U1JYeElkSE9EdTNocFJsOFluWE95YVJkN0NIaTlBVkU3Z1FZNkZtM3M"
    }
   ]
  }
 ];
+const ACC=[{"id": "deksel", "name": "Gjennomsiktig deksel", "line": {"syd": "Viser fargen på telefonen og tar støtene.", "nor": "Viser fargen på telefonen og tar støtene."}, "opts": {"apple": {"syd": {"p18pro": {"n": "Apple klart deksel med MagSafe", "price": 79.0, "shop": "Apple", "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MKDU4?wid=800&hei=800&fmt=png-alpha", "url": "https://www.apple.com/au/shop/product/mkdu4fe/a"}, "p18max": {"n": "Apple klart deksel med MagSafe", "price": 79.0, "shop": "Apple", "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MKDV4?wid=800&hei=800&fmt=png-alpha", "url": "https://www.apple.com/au/shop/product/mkdv4fe/a"}, "p17pro": {"n": "Apple klart deksel med MagSafe", "price": 79.0, "shop": "Apple", "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MGFT4?wid=800&hei=800&fmt=png-alpha", "url": "https://www.apple.com/au/shop/product/mgft4fe/a"}, "p17": {"n": "Apple klart deksel med MagSafe", "price": 79.0, "shop": "Apple", "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MGF24?wid=800&hei=800&fmt=png-alpha", "url": "https://www.apple.com/au/shop/product/mgf24fe/a"}, "pair": {"n": "Tech21 FlexPulse Clear med MagSafe", "price": 69.95, "shop": "Apple", "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/HSR32?wid=800&hei=800&fmt=png-alpha", "url": "https://www.apple.com/au/shop/product/hsr32zm/a"}}, "nor": {"p18pro": {"n": "Apple klart deksel med MagSafe", "price": 629.0, "shop": "Apple", "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MKDU4?wid=800&hei=800&fmt=png-alpha", "url": "https://www.apple.com/no/shop/product/mkdu4zm/a"}, "p18max": {"n": "Apple klart deksel med MagSafe", "price": 629.0, "shop": "Apple", "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MKDV4?wid=800&hei=800&fmt=png-alpha", "url": "https://www.apple.com/no/shop/product/mkdv4zm/a"}, "p17pro": {"n": "Apple klart deksel med MagSafe", "price": 629.0, "shop": "Apple", "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MGFT4?wid=800&hei=800&fmt=png-alpha", "url": "https://www.apple.com/no/shop/product/mgft4zm/a"}, "p17": {"n": "Apple klart deksel med MagSafe", "price": 629.0, "shop": "Apple", "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MGF24?wid=800&hei=800&fmt=png-alpha", "url": "https://www.apple.com/no/shop/product/mgf24zm/a"}, "pair": {"n": "Tech21 FlexPulse Clear med MagSafe", "price": 590.0, "shop": "Apple", "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/HSR32?wid=800&hei=800&fmt=png-alpha", "url": "https://www.apple.com/no/shop/product/hsr32zm/a"}}}, "billig": {"syd": {"p18pro": {"n": "Klart deksel med MagSafe", "price": 39.95, "shop": "Strike", "img": "https://cdn.shopify.com/s/files/1/0667/4962/8635/files/iphone-18-pro--protective-clear-case-by-strike.jpg?width=700", "url": "https://www.strike.com.au/products/iphone-18-pro-protective-case"}, "p18max": {"n": "Klart deksel med MagSafe", "price": 39.95, "shop": "Strike", "img": "https://cdn.shopify.com/s/files/1/0667/4962/8635/files/iphone-18-pro-max-protective-clear-case-by-strike.jpg?width=700", "url": "https://www.strike.com.au/products/iphone-18-pro-max-clear-case"}, "p17pro": {"n": "Klart deksel med MagSafe", "price": 29.95, "shop": "Strike", "img": "https://cdn.shopify.com/s/files/1/0667/4962/8635/files/iphone-17-pro-protective-clear-case-by-strike.jpg?width=700", "url": "https://www.strike.com.au/products/apple-iphone-17-pro-clear-case"}, "p17": {"n": "Klart deksel med MagSafe", "price": 29.95, "shop": "Strike", "img": "https://cdn.shopify.com/s/files/1/0667/4962/8635/files/apple-iphone-17-clear-case-by-strike.jpg?width=700", "url": "https://www.strike.com.au/products/apple-iphone-17-clear-case"}, "pair": {"n": "Klart deksel med MagSafe", "price": 29.95, "shop": "Strike", "img": "https://cdn.shopify.com/s/files/1/0667/4962/8635/files/iphone-air-protective-clear-case-by-strike.jpg?width=700", "url": "https://www.strike.com.au/products/apple-iphone-air-clear-case"}}, "nor": {"p18pro": {"n": "MagSafe Hybrid-deksel", "price": 159.0, "shop": "Teknikmagasinet", "img": "https://phonelife.cdn-norce.tech/437fbb00-1420-4315-a302-d070e0344bbc?w=700", "url": "https://www.teknikmagasinet.no/nb-no/p/iphone-18-pro-magsafe-hybrid-deksel-gjennomsiktig/j7qG--FSweUQSQErU7YuQrM7L"}, "p18max": {"n": "MagSafe Hybrid-deksel", "price": 159.0, "shop": "Teknikmagasinet", "img": "https://phonelife.cdn-norce.tech/437fbb00-1420-4315-a302-d070e0344bbc?w=700", "url": "https://www.teknikmagasinet.no/nb-no/p/iphone-18-pro-max-magsafe-hybrid-deksel-gjennomsiktig/XSmyVR1hasfiK4okj6rXHZ1m0"}, "p17pro": {"n": "MagSafe Hybrid-deksel", "price": 159.0, "shop": "Teknikmagasinet", "img": "https://phonelife.cdn-norce.tech/204c6c3a-1a2f-48a8-b3bb-1240ba26ff39?w=700", "url": "https://www.teknikmagasinet.no/nb-no/p/iphone-17-pro-magsafe-hybrid-deksel-gjennomsiktig/lxGxQB5mglF6tAxb1kx05vJ7r"}, "p17": {"n": "MagSafe Hybrid-deksel", "price": 159.0, "shop": "Teknikmagasinet", "img": "https://phonelife.cdn-norce.tech/28b9c28d-c1b3-475c-953a-a512141a3c27?w=700", "url": "https://www.teknikmagasinet.no/nb-no/p/iphone-17-magsafe-hybrid-deksel-gjennomsiktig/Yfw1VPcfa3Q0Kh1zP18UTkHaC"}, "pair": {"n": "MagSafe Hybrid-deksel", "price": 159.0, "shop": "Teknikmagasinet", "img": "https://phonelife.cdn-norce.tech/c719dc23-c786-470c-ba51-585fdadb4abf?w=700", "url": "https://www.teknikmagasinet.no/nb-no/p/iphone-air-magsafe-hybrid-deksel-gjennomsiktig/3-cA6OFFluRCm7emdSJvnoRH3"}}}}}, {"id": "lader", "name": "Lader", "line": {"syd": "Australsk støpsel. Kabelen følger med en ny telefon.", "nor": "Norsk støpsel. Kabelen følger med en ny telefon."}, "opts": {"apple": {"syd": {"alle": {"n": "Apple 20 W USB-C-lader", "price": 29.0, "shop": "Apple", "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MWVT3?wid=800&hei=800&fmt=png-alpha", "url": "https://www.apple.com/au/shop/product/mwvt3x/a"}}, "nor": {"alle": {"n": "Apple 20 W USB-C-lader", "price": 249.0, "shop": "Apple", "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MD3J4?wid=800&hei=800&fmt=png-alpha", "url": "https://www.apple.com/no/shop/product/md3j4zm/a"}}}, "billig": {"syd": {"alle": {"n": "Comsol 20 W USB-C-lader", "price": 19.0, "shop": "Officeworks", "img": "https://s3-ap-southeast-2.amazonaws.com/wc-prod-pim/JPEG_1000x1000/COAC20CW_comsol_usb_c_wall_charger_20w_white.jpg", "url": "https://www.officeworks.com.au/shop/officeworks/p/comsol-usb-c-wall-charger-20w-white-coac20cw"}}, "nor": {"alle": {"n": "SiGN 40 W lader med to USB-C-porter", "price": 179.0, "shop": "Teknikmagasinet", "img": "https://phonelife.cdn-norce.tech/ae0af8f8-48c1-4d4f-bc9d-5602ea372eaa?w=700", "url": "https://www.teknikmagasinet.no/nb-no/p/vegglader-med-doble-usb-c-porter-40w-hvit/eRs3nP-HDR8urQ4GpYNnRmEWV"}}}}}, {"id": "glass", "name": "Skjermbeskytter", "line": {"syd": "Herdet glass som tar ripene for skjermen.", "nor": "Herdet glass som tar ripene for skjermen."}, "opts": {"apple": {"syd": {"p18pro": {"n": "Belkin UltraGlass 2", "price": 69.95, "shop": "Apple", "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/HS832?wid=800&hei=800&fmt=png-alpha", "url": "https://www.apple.com/au/shop/product/hs832zm/a"}, "p18max": {"n": "Belkin UltraGlass 2", "price": 69.95, "shop": "Apple", "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/HS852?wid=800&hei=800&fmt=png-alpha", "url": "https://www.apple.com/au/shop/product/hs852zm/a"}, "p17pro": {"n": "Belkin UltraGlass 2", "price": 69.95, "shop": "Apple", "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/HS832?wid=800&hei=800&fmt=png-alpha", "url": "https://www.apple.com/au/shop/product/hs832zm/a"}, "p17": {"n": "Belkin UltraGlass 2", "price": 59.95, "shop": "Apple", "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/HRU02?wid=800&hei=800&fmt=png-alpha", "url": "https://www.apple.com/au/shop/product/hru02zm/a"}}, "nor": {"p18pro": {"n": "Belkin UltraGlass 2", "price": 499.0, "shop": "Apple", "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/HS832?wid=800&hei=800&fmt=png-alpha", "url": "https://www.apple.com/no/shop/product/hs832zm/a"}, "p18max": {"n": "Belkin UltraGlass 2", "price": 499.0, "shop": "Apple", "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/HS852?wid=800&hei=800&fmt=png-alpha", "url": "https://www.apple.com/no/shop/product/hs852zm/a"}, "p17pro": {"n": "Belkin UltraGlass 2", "price": 499.0, "shop": "Apple", "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/HS832?wid=800&hei=800&fmt=png-alpha", "url": "https://www.apple.com/no/shop/product/hs832zm/a"}, "p17": {"n": "Belkin UltraGlass 2", "price": 499.0, "shop": "Apple", "img": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/HRU02?wid=800&hei=800&fmt=png-alpha", "url": "https://www.apple.com/no/shop/product/hru02zm/a"}}}, "billig": {"syd": {"p18pro": {"n": "Herdet glass", "price": 29.95, "shop": "Strike", "img": "https://cdn.shopify.com/s/files/1/0667/4962/8635/files/ACC-STKTA18P.jpg?width=700", "url": "https://www.strike.com.au/products/iphone-18-pro-tempered-glass-screen-protector"}, "p18max": {"n": "Herdet glass", "price": 29.95, "shop": "Strike", "img": "https://cdn.shopify.com/s/files/1/0667/4962/8635/files/ACC-STKTA18M.jpg?width=700", "url": "https://www.strike.com.au/products/iphone-18-pro-max-tempered-glass-screen-protector"}, "p17pro": {"n": "Herdet glass", "price": 30.0, "shop": "Strike", "img": "https://cdn.shopify.com/s/files/1/0667/4962/8635/files/iphone-17-pro-tempered-glass-screen-protector-by-strike.jpg?width=700", "url": "https://www.strike.com.au/products/apple-iphone-17-pro-tempered-glass-screen-protector"}, "p17": {"n": "Herdet glass", "price": 30.0, "shop": "Strike", "img": "https://cdn.shopify.com/s/files/1/0667/4962/8635/files/iphone-17-tempered-glass-screen-protector-by-strike.jpg?width=700", "url": "https://www.strike.com.au/products/apple-iphone-17-tempered-glass-screen-protector"}, "pair": {"n": "Herdet glass", "price": 30.0, "shop": "Strike", "img": "https://cdn.shopify.com/s/files/1/0667/4962/8635/files/iphone-air-screen-protector-by-strike.jpg?width=700", "url": "https://www.strike.com.au/products/apple-iphone-air-tempered-glass-screen-protector"}}, "nor": {"p18pro": {"n": "Herdet glass", "price": 119.0, "shop": "Teknikmagasinet", "img": "https://phonelife.cdn-norce.tech/f6c7da37-f1f8-48af-bdbd-2c0d640c5654?w=700", "url": "https://www.teknikmagasinet.no/nb-no/p/iphone-18-pro-skjermbeskytter-i-herdet-glass/zYFlr5_yNxbMxshCCcfHtseOa"}, "p18max": {"n": "Herdet glass", "price": 119.0, "shop": "Teknikmagasinet", "img": "https://phonelife.cdn-norce.tech/2fc75357-b2ed-4a35-ba0e-5c6ba40af3f6?w=700", "url": "https://www.teknikmagasinet.no/nb-no/p/iphone-18-pro-max-skjermbeskytter-i-herdet-glass/3rSp_c8q1MnVZRpPDlo0C1cOd"}, "p17pro": {"n": "Herdet glass", "price": 119.0, "shop": "Teknikmagasinet", "img": "https://phonelife.cdn-norce.tech/f6c7da37-f1f8-48af-bdbd-2c0d640c5654?w=700", "url": "https://www.teknikmagasinet.no/nb-no/p/iphone-17-pro-skjermbeskytter-i-herdet-glass/VgQPVWo-OKjfal0Jk9SKkQO5b"}, "p17": {"n": "Herdet glass", "price": 119.0, "shop": "Teknikmagasinet", "img": "https://phonelife.cdn-norce.tech/0d5a450e-fddd-41c1-be19-891debf4bc5a?w=700", "url": "https://www.teknikmagasinet.no/nb-no/p/iphone-17-skjermbeskytter-i-herdet-glass/cQti5X2TuWWaYBC31p7jsvE99"}, "pair": {"n": "Herdet glass", "price": 119.0, "shop": "Teknikmagasinet", "img": "https://phonelife.cdn-norce.tech/c202ed3f-c6ce-413a-a46c-ae756886922d?w=700", "url": "https://www.teknikmagasinet.no/nb-no/p/iphone-air-skjermbeskytter-i-herdet-glass/fbf7wi_EuF5s3L930ZLj4Icoo"}}}}}];
 const $=id=>document.getElementById(id);
 const kr=n=>Math.round(n).toLocaleString('nb-NO').replace(/\s/g,'\u00a0')+'\u00a0kr';
-const st={place:'syd',kind:'pro',col:{},pick:null};
+const st={place:'syd',kind:'pro',col:{},pick:null,tier:{},cart:{}}; // tier: hvilken variant, cart: hva som ligger i kurven
 try{const s=JSON.parse(localStorage.getItem('gave')||'{}');
-  if(s.place==='nor')st.place='nor'; if(s.kind==='std')st.kind='std';
+  if(s.place==='nor')st.place='nor'; if(['std','acc'].includes(s.kind))st.kind=s.kind;
+  for(const a of ACC){if(a.opts[s.tier?.[a.id]])st.tier[a.id]=s.tier[a.id]; if(s.cart?.[a.id]===true)st.cart[a.id]=true}
   for(const p of PHONES)if(p.colors.some(c=>c.id===s.col?.[p.id]))st.col[p.id]=s.col[p.id];
   if(PHONES.some(p=>p.id===s.pick))st.pick=s.pick;}catch(e){}
 const save=()=>{try{localStorage.setItem('gave',JSON.stringify(st))}catch(e){}};
@@ -543,11 +577,23 @@ const color=p=>p.colors.find(c=>c.id===st.col[p.id]&&has(c))||p.colors.find(c=>h
 const offer=(p,pl=st.place)=>{const c=color(p);return c[pl]===null?null:c[pl]||{price:pl==='syd'?p.aud:p.nok}};
 const nok=(p,pl=st.place)=>{const o=offer(p,pl);return o&&(pl==='syd'?Math.round(o.price*RATE):o.price)};
 const own=p=>{const o=nok(p)-GIFT;return o>SLACK?o:0};
+// Tilbehør følger telefonen og stedet. Uten valgt telefon vises det til den første.
+const chosen=()=>PHONES.find(x=>x.id===st.pick);
+const fit=()=>{const p=chosen()||PHONES[0];return p.like?PHONES.find(x=>x.id===p.like):p};
+const item=(a,t)=>{const o=a.opts[t][st.place];return o[fit().id]||o.alle||null};
+const tier=a=>{const t=st.tier[a.id]||'billig';return item(a,t)?t:Object.keys(a.opts).find(x=>item(a,x))};
+const inKr=v=>st.place==='syd'?Math.round(v*RATE):v;
+const aud=v=>'A$'+v.toLocaleString('en-AU',{minimumFractionDigits:v%1?2:0});
+const inCart=()=>ACC.filter(a=>st.cart[a.id]);
+const accSum=()=>inCart().reduce((s,a)=>s+inKr(item(a,tier(a)).price),0);
+// Gaven dekker telefonen først. Det som er igjen, går til tilbehøret.
+const toPay=p=>{const t=nok(p),a=accSum();return t>GIFT&&!own(p)?a:t+a-GIFT>SLACK?t+a-GIFT:0};
 const ca=()=>st.place==='syd'?'ca. ':'';
 const payText=p=>own(p)?`Du betaler ${ca()}${kr(own(p))}`:'Gratis for deg';
 const press=(el,v)=>el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
 
 function priceHTML(p){
+  if(p.used)return `<strong>Prisen kommer</strong><small>Vi dekker opptil ${kr(GIFT)}. Benjamin viser deg pris, bilder og tilstand før han kjøper.</small>`;
   const t=nok(p),o=own(p),g=o?GIFT/t*100:100;
   const f=offer(p),shop=f.shop?` hos ${f.shop}`:'';
   const full=st.place==='syd'?`Pris: A$${f.price.toLocaleString('en-AU')}${shop}, ca. ${kr(t)}.`:`Pris: ${kr(t)}${shop}.`;
@@ -556,7 +602,21 @@ function priceHTML(p){
   <small>${full} ${o?`Vi dekker ${kr(GIFT)}.`:'Vi dekker alt.'}</small>
   ${st.place==='syd'?'<button class="link vat" data-info>Mva kan komme i tillegg i tollen</button>':`<small class="vat">${p.last?'Må kjøpes før den blir utsolgt. Du får den i juni':'Du får den i juni'}</small>`}`;
 }
+function accCard(a){
+  const t=tier(a),x=item(a,t),v=inKr(x.price),on=!!st.cart[a.id];
+  return `<article class="card" data-acc="${a.id}">
+  <h3>${a.name}</h3><p>${a.line[st.place]}</p>
+  <div class="pic"><img src="${x.img}" referrerpolicy="no-referrer" alt="${x.n}"></div>
+  <div class="opt" role="group" aria-label="Variant">${Object.keys(a.opts).filter(k=>item(a,k)).map(k=>`<button data-t="${k}" aria-pressed="${k===t}">${k==='apple'?'Hos Apple':item(a,'apple')?'Billigere':'Hos '+item(a,k).shop}<span>${ca()}${kr(inKr(item(a,k).price))}</span></button>`).join('')}</div>
+  <div class="price"><strong>${ca()}${kr(v)}</strong>
+  <small>${x.n}. ${st.place==='syd'?`Pris: ${aud(x.price)} hos ${x.shop}.`:`Selges av ${x.shop}.`} <a class="link" href="${x.url}" target="_blank" rel="noopener noreferrer" style="white-space:nowrap">Se produktet</a></small></div>
+  <button class="btn" data-add aria-pressed="${on}">${on?'I handlekurven':'Legg i handlekurven'}</button></article>`;
+}
 function cards(){
+  const acc=st.kind==='acc';$('row').classList.toggle('acc',acc);
+  $('shead').textContent=acc?'Finn tilbehøret.':'Finn din iPhone.';
+  $('sline').textContent=acc?`Passer til ${fit().name}. ${chosen()?'':'Velg telefon først, så får du riktig størrelse. '}Er det noe igjen av ${kr(GIFT)} etter telefonen, går det til tilbehøret.`:`Vi dekker opptil ${kr(GIFT)} av telefonen. Alle har 256 GB.`;
+  if(acc){$('row').innerHTML=ACC.map(accCard).join('');arrows();return}
   $('row').innerHTML=PHONES.filter(p=>p.kind===st.kind).map(p=>{const c=color(p);return `<article class="card" data-id="${p.id}">
   <h3>${p.name}</h3><p>${p.line}</p>
   <div class="pic"><img src="${c.img}" referrerpolicy="no-referrer" width="940" height="1112" alt="${p.name} i ${c.name}"></div>
@@ -567,17 +627,26 @@ function cards(){
   <button class="btn" data-pick aria-pressed="${st.pick===p.id}">${st.pick===p.id?'Valgt':'Velg'}</button></article>`}).join('');
   arrows();
 }
+const X='<svg viewBox="0 0 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg>';
 function pick(){
-  const p=PHONES.find(x=>x.id===st.pick), shown=p||PHONES[0], c=color(shown);
-  $('pimg').src=c.img; $('pimg').alt=`${shown.name} i ${c.name}`; $('pimg').style.opacity=p?1:.25;
-  $('ptitle').textContent=p?'Ditt valg.':'Du har ikke valgt ennå.';
-  $('pwhat').textContent=p?`${p.name}, 256 GB, ${c.name}. Kjøpes i ${st.place==='syd'?'Sydney':'Norge'}.`:'Trykk «Velg» på telefonen du vil ha.';
-  $('ppay').textContent=p?payText(p):'';
-  $('pben').textContent='Benjamin tar seg av kjøpet når du har bestemt deg. '+(p?.last?'Det er få igjen av denne modellen, så si fra raskt.':'Du kan bytte så mye du vil før det.');
+  const p=chosen(), shown=p||PHONES[0], c=color(shown), it=inCart(), n=it.length+(p?1:0), where=st.place==='syd'?'Sydney':'Norge';
+  $('pimg').src=c.img; $('pimg').alt=p?`${p.name} i ${c.name}`:''; $('pimg').style.opacity=p?1:.25;
+  $('ptitle').textContent=n?'Handlekurven din.':'Handlekurven er tom.';
+  $('pwhat').textContent=p?`Alt kjøpes i ${where}.`:'Trykk «Velg» på telefonen du vil ha.';
+  const li=(id,name,sub,price)=>`<li><span><b>${name}</b><small>${sub}</small></span><span class="kr">${price}</span><button data-rm="${id}" aria-label="Fjern ${name}">${X}</button></li>`;
+  let h=p?li('phone',p.name,`256 GB, ${p.used?'helst ':''}${c.name}`,p.used?'Prisen kommer':ca()+kr(nok(p))):'';
+  h+=it.map(a=>{const x=item(a,tier(a));return li(a.id,a.name,`${x.n}, ${x.shop}`,ca()+kr(inKr(x.price)))}).join('');
+  if(p&&!p.used){const s=nok(p)+accSum();h+=`<li class="t"><span>Til sammen</span><span class="kr">${ca()}${kr(s)}</span></li><li class="t"><span>Gaven dekker</span><span class="kr">${ca()}${kr(s-toPay(p))}</span></li>`}
+  $('cart').innerHTML=h; $('cart').hidden=!n;
+  const miss=ACC.filter(a=>!st.cart[a.id]).map(a=>a.name.toLowerCase().replace('gjennomsiktig ',''));
+  $('more').hidden=p?!miss.length:!n; $('more').textContent=p?`Legg til ${miss.join(', ').replace(/, ([^,]*)$/,' og $1')}`:'Velg telefon';
+  $('ppay').textContent=!p?'':p.used?`Vi dekker opptil ${kr(GIFT)}`:toPay(p)?`Du betaler ${ca()}${kr(toPay(p))}`:'Gratis for deg';
+  $('pben').textContent=(p?.used?'Benjamin bruker en KI-agent til å lete etter telefonen, og tar seg av kjøpet når du har sagt ja. ':'Benjamin tar seg av kjøpet når du har bestemt deg. ')+(p?.last?'Det er få igjen av denne modellen, så si fra raskt.':'Du kan bytte så mye du vil før det.');
   $('copy').hidden=!p; $('ok').textContent='';
+  $('count').textContent=n; $('count').hidden=!n; $('cartbtn').setAttribute('aria-label',`Handlekurv, ${n} ting`);
 }
 function info(){
-  const p=PHONES.find(x=>x.id===st.pick)||PHONES[0], s=nok(p,'syd');
+  const p=fit(), s=nok(p,'syd');
   $('iex').textContent=`Full pris for ${p.name}, 256 GB, før gaven er trukket fra.`;
   const n=nok(p,'nor');
   $('isyd').textContent=s?'ca. '+kr(s):'Ikke på lager'; $('inor').textContent=n?kr(n):'Ikke på lager';
@@ -589,7 +658,17 @@ function move(d){const r=$('row');r.scrollBy({left:d*(r.firstElementChild.offset
 
 $('place').onclick=e=>{const v=e.target.dataset.v;if(v){const x=$('row').scrollLeft;st.place=v;draw();$('row').scrollLeft=x}};
 $('kind').onclick=e=>{const v=e.target.dataset.v;if(v){st.kind=v;draw();$('row').scrollLeft=0;arrows()}};
+$('cartbtn').onclick=()=>{$('valg').scrollIntoView();$('ptitle').focus({preventScroll:true})};
+const show=k=>{st.kind=k;draw();$('row').scrollLeft=0;arrows();$('velg').scrollIntoView()};
+$('more').onclick=()=>show(chosen()?'acc':'pro');
+$('cart').onclick=e=>{const b=e.target.closest('[data-rm]');if(!b)return;if(b.dataset.rm==='phone')st.pick=null;else delete st.cart[b.dataset.rm];
+  const x=$('row').scrollLeft;draw();$('row').scrollLeft=x;$('ptitle').focus({preventScroll:true})};
 $('row').onclick=e=>{
+  const ac=e.target.closest('[data-acc]');
+  if(ac){const a=ACC.find(x=>x.id===ac.dataset.acc),tb=e.target.closest('[data-t]'),add=e.target.closest('[data-add]');if(!tb&&!add)return;
+    if(tb)st.tier[a.id]=tb.dataset.t;else if(st.cart[a.id])delete st.cart[a.id];else st.cart[a.id]=true;
+    const x=$('row').scrollLeft,sel=tb?`[data-t="${tb.dataset.t}"]`:'[data-add]';ac.outerHTML=accCard(a);$('row').scrollLeft=x;
+    $('row').querySelector(`[data-acc="${a.id}"] ${sel}`).focus({preventScroll:true});pick();save();return}
   const card=e.target.closest('.card');if(!card)return;const p=PHONES.find(x=>x.id===card.dataset.id);
   const cb=e.target.closest('[data-c]');
   if(cb){st.col[p.id]=cb.dataset.c;const c=color(p),im=card.querySelector('.pic img');
@@ -606,7 +685,9 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-info]')){info()
 $('close').onclick=()=>$('info').close();
 $('info').onclick=e=>{if(e.target===$('info'))$('info').close()};
 $('copy').onclick=async()=>{
-  const p=PHONES.find(x=>x.id===st.pick),t=`Hei! Jeg har bestemt meg: ${p.name}, 256 GB, ${color(p).name}, kjøpt i ${st.place==='syd'?'Sydney':'Norge'}. ${own(p)?`Jeg betaler ${ca()}${kr(own(p))} selv.`:'Gaven dekker alt.'}`;
+  const p=chosen(),f=p.used?null:offer(p),L=[`${p.name}, 256 GB, ${p.used?'helst ':''}${color(p).name}${f?`: ${ca()}${kr(nok(p))}${f.shop?` hos ${f.shop}`:''}`:''}`];
+  for(const a of inCart()){const x=item(a,tier(a));L.push(`${x.n}: ${ca()}${kr(inKr(x.price))}\n${x.url}`)}
+  const t=`Hei! Jeg har bestemt meg:\n${L.map((l,i)=>`${i+1}. ${l}`).join('\n')}\nKjøpes i ${st.place==='syd'?'Sydney':'Norge'}. ${p.used?'Kan du lete etter en brukt til meg?':toPay(p)?`Jeg betaler ${ca()}${kr(toPay(p))} selv.`:'Gaven dekker alt.'}`;
   let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
   $('ok').textContent=ok?'Kopiert. Lim det inn i en melding til Benjamin.':t;
 };
